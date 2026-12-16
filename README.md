@@ -228,3 +228,4 @@ The software license does not itself relicense external observations, satellite 
 ## Contact and support
 
 For bug reports, reproducibility questions or feature requests, open an [issue](https://github.com/HENUgnss/Iono-Res-SPP/issues). Include the release or commit, platform, command or processing settings, relevant logs and a minimal example when available. Remove credentials and private connection information before sharing a report.
+Tencent QQ group · (Chinese-language support) 2868318672@qq.com
