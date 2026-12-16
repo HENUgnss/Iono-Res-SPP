@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="roti_weighting_heading">ROTI disturbance weighting (IF12 / SPP only)</string>
+    <string name="roti_gps_only_control">Use GPS only for comparison (keep all groups consistent)</string>
+    <string name="roti_weight_model_heading">Weight model (monitoring retains original weights)</string>
+    <string name="import_roti_precise_configuration">Import precise ROTI configuration</string>
+    <string name="roti_precise_configuration_hint">Import a precise ROTI configuration JSON matching the station, receiver and cycle-slip method.</string>
+    <string name="roti_cycle_slip_heading">Cycle-slip detection</string>
+    <string name="roti_precise_configuration_summary">Precise ROTI configuration: %1$s</string>
+    <string name="roti_precise_configuration_unreadable">Unable to read the configuration file</string>
+    <string name="roti_precise_configuration_too_large">Configuration file must not exceed 1 MiB</string>
+    <string name="roti_precise_configuration_import_failed">Configuration import failed: %1$s</string>
+    <string name="roti_precise_configuration_reimport">Reimport the configuration: %1$s</string>
+    <string name="roti_precise_configuration_qc_mismatch">Configuration does not match the selected cycle-slip method: %1$s</string>
+    <string name="roti_requires_if12_spp">Select only IF12 and Epoch SPP when ROTI is enabled.</string>
+    <string name="roti_requires_gps_only">Use GPS only for IF code weighting.</string>
+    <string name="roti_requires_elevation_and_mode">ROTI requires a 15 deg elevation mask and either Monitor only or ROTI weighting.</string>
+    <string name="roti_precise_configuration_required">Import a precise ROTI configuration first.</string>
+    <string-array name="roti_mode_options">
+        <item>Off (original solution)</item>
+        <item>Monitor only (original weights)</item>
+        <item>ROTI weighting</item>
+    </string-array>
+    <string-array name="roti_weight_options">
+        <item>Disturbance-dependent code weighting</item>
+        <item>Quiet-reference code weighting</item>
+        <item>Equal-weight control</item>
+    </string-array>
+    <string-array name="roti_qc_options">
+        <item>ORI_MW_GF: Fixed GF + MW; next-epoch confirmation (default)</item>
+        <item>MW_GF: Thresholds based on sampling interval and elevation</item>
+        <item>ADAPTIVE_GF_DI: Doppler-adaptive GF + MW</item>
+        <item>ADAPTIVE_GF_ROTI: ROTI-adaptive GF + MW</item>
+    </string-array>
+</resources>

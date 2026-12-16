@@ -1,0 +1,260 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintWidth_max="760dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/title_post_process"
+                android:textAppearance="@style/TextAppearance.IonoSpp.Title"
+                android:layout_marginBottom="12dp"
+                android:accessibilityHeading="true" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/subtitle_post_process"
+                android:textAppearance="@style/TextAppearance.IonoSpp.Caption"
+                android:layout_marginBottom="16dp" />
+            <LinearLayout style="@style/IonoSpp.Card">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_observations"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginBottom="8dp"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSelectDataFolder"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Select Data Folder"
+                    android:layout_marginBottom="8dp"
+                    style="@style/Widget.IonoSpp.Button" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSelectObs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Select Observation File"
+                    android:layout_marginBottom="8dp"
+                    style="@style/Widget.IonoSpp.Button.Secondary" />
+                <TextView
+                    android:id="@+id/tvAutoMatchStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Select a data folder to automatically match related files."
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                <TextView
+                    android:id="@+id/tvObsFile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Observation file: Not selected"
+                    android:layout_marginBottom="16dp"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Body" />
+            </LinearLayout>
+            <LinearLayout style="@style/IonoSpp.Card">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_supporting"
+                    android:layout_marginBottom="4dp"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Review every automatic match below. Tap a button to choose another candidate from the selected folder or browse for a different file."
+                    android:layout_marginBottom="8dp"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSelectNav"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Select / Change RINEX Navigation File"
+                    android:layout_marginBottom="8dp"
+                    style="@style/Widget.IonoSpp.Button.Secondary" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Supports RINEX 2 short-name and RINEX 3/4 navigation files."
+                    android:layout_marginBottom="4dp"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                <TextView
+                    android:id="@+id/tvNavFile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Navigation file: Not selected"
+                    android:layout_marginBottom="16dp"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Body" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSelectCnav"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Select / Change CNAV Data File (BDGIM)"
+                    android:layout_marginBottom="8dp"
+                    style="@style/Widget.IonoSpp.Button.Secondary" />
+                <TextView
+                    android:id="@+id/tvCnavFile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="CNAV file: Not selected"
+                    android:layout_marginBottom="8dp"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Body" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSelectSbas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Select / Change SBAS Data File"
+                    android:layout_marginBottom="8dp"
+                    style="@style/Widget.IonoSpp.Button.Secondary" />
+                <TextView
+                    android:id="@+id/tvSbasFile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="SBAS file: Not selected"
+                    android:layout_marginBottom="8dp"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Body" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSelectTec"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Select / Change TEC Data File"
+                    android:layout_marginBottom="8dp"
+                    style="@style/Widget.IonoSpp.Button.Secondary" />
+                <TextView
+                    android:id="@+id/tvTecFile"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="IONEX/GIM file: Not selected"
+                    android:layout_marginBottom="8dp"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Body" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnOptionalFilesToggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Optional Files"
+                    style="@style/Widget.IonoSpp.Button.Text" />
+                <LinearLayout
+                    android:id="@+id/layoutOptionalFiles"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:background="@drawable/bg_surface_soft"
+                    android:padding="12dp">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:text="External legacy DCB policy"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+                    <Spinner
+                        android:id="@+id/spinnerExternalDcbMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:minHeight="52dp"
+                        android:spinnerMode="dropdown" />
+                    <TextView
+                        android:id="@+id/tvExternalDcbPolicy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="External DCB is disabled. IONEX-header P1-P2 DCB remains common to every model."
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSelectDcb"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Select external .dcb file"
+                        android:layout_marginBottom="8dp"
+                        style="@style/Widget.IonoSpp.Button.Secondary" />
+                    <TextView
+                        android:id="@+id/tvDcbFile"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="DCB file set: ignored while disabled"
+                        android:layout_marginBottom="8dp"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Body" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSelectTruth"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Select truth file (SINEX .snx or stacoor_ecef.txt)"
+                        android:layout_marginBottom="8dp"
+                        style="@style/Widget.IonoSpp.Button.Secondary" />
+                    <TextView
+                        android:id="@+id/tvTruthFile"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Truth file: not selected (auto lookup)"
+                        android:layout_marginBottom="8dp"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Body" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout style="@style/IonoSpp.Card">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_processing"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Section"
+                    android:layout_marginBottom="12dp"
+                    android:accessibilityHeading="true" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCalculate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Start calculation"
+                    android:layout_marginBottom="8dp"
+                    style="@style/Widget.IonoSpp.Button" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnShowChart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Show Charts"
+                    android:layout_marginBottom="16dp"
+                    style="@style/Widget.IonoSpp.Button.Secondary" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Calculation Result"
+                android:layout_marginBottom="8dp"
+                android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+            <TextView
+                android:id="@+id/tvResultPost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:freezesText="false"
+                android:saveEnabled="false"
+                android:text="Waiting for calculation..."
+                android:fontFamily="monospace"
+                android:padding="14dp"
+                android:background="@drawable/bg_surface_soft"
+                android:minHeight="200dp"
+                android:textAppearance="@style/TextAppearance.IonoSpp.Body"
+                android:textSize="12sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="@color/ionospp_text_primary"
+                android:textIsSelectable="true" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

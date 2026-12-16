@@ -1,0 +1,240 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scrollRawMeasurementLog"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:padding="16dp">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:paddingBottom="12dp">
+        <LinearLayout
+            android:id="@+id/layoutLogContent"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="720dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/title_log"
+                android:textAppearance="@style/TextAppearance.IonoSpp.Title" />
+            <LinearLayout style="@style/IonoSpp.Card">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_reception"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Section"
+                    android:layout_marginBottom="12dp"
+                    android:accessibilityHeading="true" />
+                <TextView
+                    android:id="@+id/tvCaptureStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="GNSS capture is stopped."
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnStartPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLines="2"
+                        android:text="Start Receiving"
+                        style="@style/Widget.IonoSpp.Button" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnStopPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:maxLines="2"
+                        android:text="Stop Receiving"
+                        android:visibility="gone"
+                        style="@style/Widget.IonoSpp.Button.Stop" />
+                </FrameLayout>
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchLiveDisplay"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Live API preview"
+                    android:minHeight="48dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/ionospp_text_primary" />
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp">
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchShowRaw"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="Raw"
+                        android:minHeight="48dp"
+                        android:textSize="14sp"
+                        android:textColor="@color/ionospp_text_primary" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchShowNav"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="Nav"
+                        android:minHeight="48dp"
+                        android:textSize="14sp"
+                        android:textColor="@color/ionospp_text_primary" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchShowStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Status"
+                        android:minHeight="48dp"
+                        android:textSize="14sp"
+                        android:textColor="@color/ionospp_text_primary" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchShowNmea"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="NMEA"
+                        android:minHeight="48dp"
+                        android:textSize="14sp"
+                        android:textColor="@color/ionospp_text_primary" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchAutoScroll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Auto-scroll"
+                        android:minHeight="48dp"
+                        android:textSize="14sp"
+                        android:textColor="@color/ionospp_text_primary" />
+                    <androidx.constraintlayout.helper.widget.Flow
+                        android:id="@+id/flowLogFilters"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        app:constraint_referenced_ids="switchShowRaw,switchShowNav,switchShowStatus,switchShowNmea,switchAutoScroll"
+                        app:flow_horizontalBias="0"
+                        app:flow_horizontalGap="8dp"
+                        app:flow_horizontalStyle="packed"
+                        app:flow_verticalGap="0dp"
+                        app:flow_wrapMode="chain"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
+            <LinearLayout style="@style/IonoSpp.Card">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_file_recording"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Section"
+                    android:layout_marginBottom="12dp"
+                    android:accessibilityHeading="true" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStartFileLog"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:maxLines="2"
+                            android:text="Start Log"
+                            style="@style/Widget.IonoSpp.Button" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnStopFileLog"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:maxLines="2"
+                            android:text="Stop Log"
+                            android:visibility="gone"
+                            style="@style/Widget.IonoSpp.Button.Stop" />
+                    </FrameLayout>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnClearLog"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="Clear"
+                        style="@style/Widget.IonoSpp.Button.Text" />
+                </LinearLayout>
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchExportRinexObs"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="false"
+                    android:text="Export RINEX observations (OBS)"
+                    android:minHeight="48dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/ionospp_text_primary" />
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchExportRinexNav"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="false"
+                    android:text="Export RINEX navigation (NAV)"
+                    android:minHeight="48dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/ionospp_text_primary" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Optional. Changes apply to the next recording."
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                <TextView
+                    android:id="@+id/tvFileLogStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="middle"
+                    android:maxLines="2"
+                    android:visibility="gone"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+            </LinearLayout>
+            <LinearLayout style="@style/IonoSpp.Card">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_live_stream"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Section"
+                    android:layout_marginBottom="12dp"
+                    android:accessibilityHeading="true" />
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_surface_soft"
+                    android:minHeight="240dp"
+                    android:padding="14dp">
+                    <TextView
+                        android:id="@+id/tvRawMeasurementLog"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:freezesText="false"
+                        android:saveEnabled="false"
+                        android:text="Enable live preview and start SPP, file logging, or standalone capture."
+                        android:textIsSelectable="true"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption"
+                        android:textSize="12sp"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="@color/ionospp_text_primary" />
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

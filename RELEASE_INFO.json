@@ -1,0 +1,59 @@
+{
+  "distribution": "RADIX-IonoRes-Spp-main",
+  "version": "1.0",
+  "version_code": 1,
+  "date": "2026-12-17",
+  "application_id": "com.ionores.spp",
+  "manual_version": "Release-aligned supplied English edition",
+  "release_policy": "No extra 10000 m^2 variance for missing civil-code DCB in ordinary post-processing",
+  "base_code_bias_variance_m2": 0.09,
+  "apk_sha256": "6db425ee848e84988608272661626026e4dae3b9cee06f92788c0b8370e5d22c",
+  "certificate_sha256": "b2d5f0f44f531a313c0d571e16345832d6db7c254adf86aa6d725cbfa0a16b2f",
+  "android_source_fingerprint": "958945061e9e17106fa01000c198da0f4f77058d1e52a049161f636b1e4333cb",
+  "excluded": "androidTest device-test sources, old reference directories, review/diagnostic documents and binaries, caches, private settings and signing secrets",
+  "sample_metadata_redaction": "connection/credential verification metadata and original local-path labels removed; scientific CSV/input hashes retained",
+  "manuscript": "IonoRes-Spp_V9(1)_(1).docx",
+  "manuscript_sha256": "f51087bb4c7c1df83a8159f3dffa4a5f0cf73650ae6af08c6c5ca872040efdb6",
+  "reference_outputs": [
+    "Redmi_K60Ultra_20261106_V9",
+    "TOW2_2024_260",
+    "HKKT_2001_074"
+  ],
+  "sample_inputs_verified": 47,
+  "v9_figures_exactly_embedded": 5,
+  "tow2_distribution_recheck": {
+    "new_solver_run_passed": true,
+    "position_rows_matched": 25920,
+    "error_rows_matched": 25920,
+    "common_epochs": 2832,
+    "all_nine_p95_values_matched": true,
+    "cli_sha256": "ac3d5c75b9c4660ec6e4431c1b598296e983ad60c0498743c668cba31a1972e9"
+  },
+  "windows_long_path_checks": true,
+  "manual_revision_date": "2026-12-17",
+  "apk_first_release_date": "2026-12-16",
+  "manual_language": "en",
+  "distribution_language": "en",
+  "original_image_language_exception": "Original Chinese GNSS RTK-controller labels in V9 Figure 2 retained by user instruction.",
+  "source_language_changes": [
+    "ObservationMetadata.java: translate two exception messages to English.",
+    "app/build.gradle: filter packaged Android language resources to English."
+  ],
+  "sample_directory_rename": "redmi_k60_ultra; original input-file bytes and hashes retained.",
+  "english_apk_built_and_signed": true,
+  "positioning_algorithm_changes": false,
+  "manual_format": "DOCX and PDF",
+  "manual_pdf_exported": true,
+  "manual_word_included": true,
+  "sample_path_renames": [
+    "Phone model directory: redmi_k60_ultra",
+    "HKKT station-reference instructions: README.txt"
+  ],
+  "manual_file": "docs/RADIX-IonoRes-Spp_User_Manual_EN.docx",
+  "manual_input_sha256": "31a3ee14177750f76b53c844355af0846356d6ddb2f369b06345e6113663625c",
+  "manual_original_equations_preserved": 13,
+  "manual_fields_update_on_open": true,
+  "manual_pdf_file": "docs/RADIX-IonoRes-Spp_User_Manual_EN.pdf",
+  "manual_pages": 38,
+  "manual_visual_review_completed": true
+}

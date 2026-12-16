@@ -1,0 +1,5 @@
+window,epochs,component,metric,model,label,value_m,reduction_vs_elevation_pct
+disturbance_180_epochs,180,horizontal,RMSE,elevation,Elevation-dependent weighting,0.333429517984,0.000000000000
+disturbance_180_epochs,180,horizontal,RMSE,E_plus_ROTI,Elevation- and ROTI-dependent weighting,0.312121947420,6.390427186117
+disturbance_180_epochs,180,vertical,RMSE,elevation,Elevation-dependent weighting,0.778264405189,0.000000000000
+disturbance_180_epochs,180,vertical,RMSE,E_plus_ROTI,Elevation- and ROTI-dependent weighting,0.696833606330,10.463127738604

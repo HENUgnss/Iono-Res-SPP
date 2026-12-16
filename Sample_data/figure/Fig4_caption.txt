@@ -1,0 +1,1 @@
+Fig. 4 SPP accuracy at TOW2 station on 16 September 2024 (DOY 260). (a) Time series of 3D position errors obtained with each strategy. (b) The 95th percentile of the 3D position errors from all nine strategies. 

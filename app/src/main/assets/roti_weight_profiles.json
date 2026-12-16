@@ -1,0 +1,134 @@
+{
+  "schema": "ionospp-roti-weight-profiles-v1",
+  "source_doi": "10.1017/S0373463314000046",
+  "source_equations": [
+    3,
+    6
+  ],
+  "source_table": 2,
+  "default_weight_profile_id": 4,
+  "monitor_profile_id": 4,
+  "parameter_source": "Table2_with_user_Severe_a1_theta_c_override_20261103",
+  "migration": "IF_code_noise_plus_other_uncertainty_v1",
+  "paper_experiment_reproduced": false,
+  "coefficients": [
+    {
+      "class": "Quiet",
+      "a0_m": 0.0923,
+      "a1_m": 0.1189,
+      "theta_c_deg": 32.6797
+    },
+    {
+      "class": "Moderate I",
+      "a0_m": 0.0933,
+      "a1_m": 0.4397,
+      "theta_c_deg": 19.5694
+    },
+    {
+      "class": "Moderate II",
+      "a0_m": 0.0853,
+      "a1_m": 0.5192,
+      "theta_c_deg": 24.6305
+    },
+    {
+      "class": "Severe",
+      "a0_m": 0.0781,
+      "a1_m": 0.5479,
+      "theta_c_deg": 30.18
+    }
+  ],
+  "roti_thresholds_tecu": [
+    0.1,
+    0.25,
+    0.5
+  ],
+  "roti_definition": "population std of valid within-arc 5s GF-derived TEC differences ending in trailing300 elapsed seconds; min24, no interpolation",
+  "dt_seconds": 5,
+  "window_seconds": 300,
+  "delta_count": 60,
+  "ddof": 0,
+  "time_tag": "window_end",
+  "engineering_choices": [
+    "population_std",
+    "causal_trailing_window",
+    "cycle_slip_QC2_to_5",
+    "valid_zero_in_Quiet",
+    "exclude_invalid_ROTI_in_W_Q_U",
+    "valid_pairs_min24_of60",
+    "retain_across_phase_arc_resets",
+    "elapsed_time_expiration",
+    "expose_count_coverage_delta_age"
+  ],
+  "published_ambiguities": [
+    "Table2_Severe_a1_vs_Figure4",
+    "no_explicit_rate_normalization_formula",
+    "window_ddof_QC_not_published"
+  ],
+  "if_assumptions": "equal single-frequency noise variances, independent L1/L2",
+  "gps_frequencies_hz": [
+    1575420000,
+    1227600000
+  ],
+  "weight_formula": "profiles4_5: 1/(IF_noise_variance+ephemeris+bias+iono+trop); profile6: strict_row_variance_1m2",
+  "other_variance_blocks_used": true,
+  "cn0_floor_used": false,
+  "robust_reweight_used": false,
+  "integrity_inflation_used": false,
+  "printed_severe_inconsistency_preserved": false,
+  "parameter_override": {
+    "class": "Severe",
+    "parameter": "a1_m",
+    "printed_value": 0.1208,
+    "effective_value": 0.5479,
+    "source": "user_request",
+    "date": "2026-11-03"
+  },
+  "theta_c_override": {
+    "class": "Severe",
+    "parameter": "theta_c_deg",
+    "printed_value": 45.4545,
+    "effective_value": 30.18,
+    "source": "user_request",
+    "date": "2026-11-03"
+  },
+  "observation_correction_scope": "V6 precise configuration; V5 explicit legacy broadcast transfer is not paper condition",
+  "strict_entrypoint": "V6_with_frozen_precise_configuration",
+  "default_augment_requires_precise_configuration": true,
+  "published_table_entrypoint": "V5_legacy_explicit_only",
+  "calibration_method": "known_position_IF_noise; precise_SP3_CLK_satellite_IF_PCO; configured_spherical_ray_Hopfield; arithmetic_epoch_receiver_clock",
+  "hopfield_details": "quartic refractivity; explicit surface P/T/RH; spherical ray Simpson 128; engineering implementation not disclosed by paper",
+  "integrity_scope": "separate printed Table3 apparent-PDF empirical diagnostic; no RAIM/PL or integrity certification",
+  "role": "code_noise_model_with_total_covariance; profile6_literature_strict_equal_control",
+  "preserves_original_ecn0": false,
+  "severe_parameter_warning": "Severe a1=0.5479 and theta_c=30.1800 are user-requested overrides of printed 0.1208 and 45.4545, not a verified published erratum or integrity inflation. Not a calibrated E/CN0 joint model.",
+  "window_contract": "ROTI_VALID_PAIRS_300S_MIN24_V1",
+  "minimum_valid_delta_count": 24,
+  "maximum_delta_count": 60,
+  "window_interval": "(t-300s,t]",
+  "window_gap_policy": "retain_valid_within_arc_pairs_until_elapsed_time_expiry; never difference across gaps or arcs",
+  "current_delta_required": false,
+  "domain_reset": "site/header/signal change or unsupported semantics",
+  "minimum_count_source": "engineering choice frozen before this fix; not a published ROTI requirement",
+  "supported_weight_profile_ids": [
+    4,
+    5,
+    6
+  ],
+  "variance_contract": "ROTI_IF_CODE_PLUS_OTHER_VARIANCE_V1",
+  "strict_equal_control": {
+    "profile_id": 6,
+    "row_variance_m2": 1,
+    "other_variance_blocks_used": false
+  },
+  "retired_weight_profile_ids": [
+    1,
+    2,
+    3,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ]
+}

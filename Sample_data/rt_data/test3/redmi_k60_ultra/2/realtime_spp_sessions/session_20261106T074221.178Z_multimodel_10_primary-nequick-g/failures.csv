@@ -1,0 +1,1 @@
+schema_version,session_id,attempt_id,gps_week,gps_tow_seconds,android_time_nanos,android_full_bias_nanos,android_bias_nanos,observation_gpst,solved_at_utc_ms,model_id,model_name,state,native_ok,error,diagnostic,nav_snapshot_id,nav_transport_state,nav_snapshot_state,epoch_stats

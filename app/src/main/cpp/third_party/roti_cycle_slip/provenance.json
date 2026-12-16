@@ -1,0 +1,21 @@
+{
+  "roti_cycle_slip_repair.h": {
+    "source": "roti_cycle_slip_repair.h",
+    "sha256": "f736d9940bd65344f3a121ac00d273d7b074f2e610f9491012b5936dfd9a8777",
+    "adaptation": "byte-identical; restored 2026-10-25: 20 minimum / 30 fitted / 40 retained samples, no physical-time rescaling"
+  },
+  "roti_preclean.h": {
+    "source": "roti_preclean.h",
+    "sha256": "a50f0ca2d81016895de936c6578ac87bcda4dbb09de7991e73aa6a6685c825a1",
+    "adaptation": "byte-identical"
+  },
+  "detector": {
+    "source": "detect_cycle_slip.cpp",
+    "sha256": "27876b81925677d6c4f94cb303a660b13e88d91ecba199b253bb800049245070",
+    "adaptation": "four reference methods, vectors/cancellation/diagnostics and uniform selected monitor cadence; literal epoch-based DI with missing samples skipped; no added LLI bit0 splitting or repair clear (2026-10-25)",
+    "ori_gf_threshold_m": 0.5,
+    "parameter_source": "reference detector configuration (not header fallback 0.05)"
+  },
+  "qc_contract": "ROTI_CYCLE_SLIP_FOUR_METHODS_V3",
+  "integration_boundaries": "IonoRes-Spp retains missing observations, changed signals/header/site, unsupported half cycles, actual time gaps and frozen monitor geometry; these are outside the reference detector"
+}

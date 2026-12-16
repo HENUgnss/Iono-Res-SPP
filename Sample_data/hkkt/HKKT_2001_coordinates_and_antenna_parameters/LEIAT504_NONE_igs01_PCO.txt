@@ -1,0 +1,9 @@
+IGS relative carrier-phase calibration (NOT code pseudorange calibration)
+Antenna LEIAT504, radome NONE, reference = ARP (BPA)
+Source https://files.igs.org/pub/station/general/igs_01.pcv
+Original calibration LEICA LEIAT504 [1999-02-05]
+Frequency  N(mm)  E(mm)  U(mm)
+GPS L1    +0.3   -0.3  +109.3
+GPS L2    +1.1   +1.1  +128.2
+Values are millimeters relative to ARP; do not mistake for the 8.3 mm marker-to-ARP installation height.
+The elevation-dependent L1/L2 PCVs are in the CSV file.

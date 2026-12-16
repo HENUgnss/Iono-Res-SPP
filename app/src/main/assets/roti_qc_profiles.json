@@ -1,0 +1,100 @@
+{
+  "version": "roti-cycle-slip-four-methods-v3",
+  "qc_contract": "ROTI_CYCLE_SLIP_FOUR_METHODS_V3",
+  "weight_profile": "DISTURBANCE_CODE_NOISE_WLS",
+  "sample_seconds": 30.0,
+  "grid_tolerance_seconds": 0.001,
+  "grid_offset": "first_input_epoch_gpst_modulo_30",
+  "window_rot_count": 10,
+  "population_variance": true,
+  "monitor_elevation_deg_strict": 15.0,
+  "profiles": {
+    "ORI_MW_GF": {
+      "id": 2,
+      "mw_threshold_sigma": 4.0,
+      "mw_scatter_recursion": "old mean: var+=(delta^2-var)/n",
+      "mw_confirmation": "next epoch abs(MW_candidate-MW_next)<=1 cycle; pending at EOF is unconfirmed",
+      "gf_threshold_m_inclusive": 0.5,
+      "parameter_source": "reference detector configuration; header-only fallback is 0.05 m"
+    },
+    "MW_GF": {
+      "id": 3,
+      "mw_rule": "abs(adjacent MW difference)>threshold; no next-epoch confirmation",
+      "gf_rule": "abs(adjacent GF difference)>threshold",
+      "gf_base_m_30s": 0.15,
+      "gf_elevation_factor": "(-elevation/15+2) for 0..15 degrees",
+      "mw_base_cycles_30s": 5.0,
+      "mw_elevation_factor": "(-0.1*elevation+3) for 0..20 degrees"
+    },
+    "ADAPTIVE_GF_DI": {
+      "id": 4,
+      "mw_rule": "same 4-sigma/1-cycle confirmation as ORI_MW_GF",
+      "di_window_seconds": 300,
+      "di_input": "finite nonzero D1-D2 in Hz; same original frequency factor, no wavelength conversion",
+      "di_history_policy": "literal reference: skip missing Doppler without clearing prior samples; epoch-index window; readiness span>=di_window-1 seconds",
+      "gf_threshold_m": "DI<=1:0.180; DI<=7:-0.002*DI^2+0.083*DI+0.099; otherwise:0.582",
+      "comparison": ">=",
+      "missing_doppler": "GF test disabled until DI available; MW detection continues; no silent fallback"
+    },
+    "ADAPTIVE_GF_ROTI": {
+      "id": 5,
+      "mw_rule": "same 4-sigma/1-cycle confirmation as ORI_MW_GF",
+      "preclean": "byte-identical roti_preclean.h; 300 seconds; MW sign +1",
+      "gf_threshold_m": "R<=0.5:0.104; R<=3:-0.018*R^2+0.260*R-0.021; otherwise:0.594",
+      "comparison": ">=",
+      "warmup": "0.104 m when preclean ROTI unavailable",
+      "index_note": "detector preclean ROTI is separate from final 10-ROT weighting ROTI"
+    }
+  },
+  "input_semantics": {
+    "rinex_versions": "2.x,3.x",
+    "scale_and_wavelength_declarations": "explicit global RINEX2 full-cycle 1/1 accepted; other unsupported declarations fallback",
+    "flag6": "file_excluded_from_formal_ROTI_all_rows_fallback",
+    "dynamic_header": "COMMENT-only flag4 retained; actual/unknown header changes unsupported",
+    "constant_phase_shifts": "cancel_only_in_same_signal_continuous_differences",
+    "missing_reference_position": "geometry_fallback_no_private_cold_start"
+  },
+  "default_qc_profile": 2,
+  "cycle_slip_action": "DETECT_AND_REPAIR",
+  "qc_reference": "four-method reference detector",
+  "qc_reference_provenance": {
+    "roti_cycle_slip_repair.h": {
+      "source": "roti_cycle_slip_repair.h",
+      "sha256": "f736d9940bd65344f3a121ac00d273d7b074f2e610f9491012b5936dfd9a8777",
+      "adaptation": "byte-identical"
+    },
+    "roti_preclean.h": {
+      "source": "roti_preclean.h",
+      "sha256": "a50f0ca2d81016895de936c6578ac87bcda4dbb09de7991e73aa6a6685c825a1",
+      "adaptation": "byte-identical"
+    },
+    "detector": {
+      "source": "detect_cycle_slip.cpp",
+      "sha256": "27876b81925677d6c4f94cb303a660b13e88d91ecba199b253bb800049245070",
+      "adaptation": "four reference PPP-style methods; vectors instead of fixed arrays; actual uniform monitor cadence, cancellation, diagnostic writes and C ABI; no extra LLI detector",
+      "ori_gf_threshold_m": 0.5,
+      "parameter_source": "reference detector configuration (not header fallback 0.05)"
+    }
+  },
+  "shared_cycle_slip_qc": {
+    "repair": "byte-identical RotiCycleSlipRepairer header",
+    "min_prediction_history": 20,
+    "max_prediction_history": 30,
+    "retained_history": 40,
+    "prediction": "quadratic GF fit; integer repair only; never use detrended GF for final ROTI",
+    "integer_acceptance_mw_cycles_inclusive": 0.3,
+    "integer_acceptance_n2_fraction_inclusive": 0.215,
+    "failed_repair": "current endpoint starts a new valid phase arc; final ROTI needs 10 new ROT intervals",
+    "detector_arc": "contiguous nonzero MW_m; singleton arcs flagged exactly as reference",
+    "scope": "auxiliary offline GPS L1/L2 phase series only; raw solver observations unchanged",
+    "hard_boundaries": "missing observations, changed signals, headers/sites, gaps and unsupported half cycles; LLI bit0 is diagnostic only for QC2--5, matching reference calc_ROTI",
+    "geometry": "independent frozen monitor geometry, broadcast or precise according to monitor configuration; elevation mask before detection",
+    "repair_history_units": "sample counts, not fixed second horizons: 20 minimum, 30 fitted, 40 retained",
+    "diagnostic_reason_bits": {
+      "GF": 1,
+      "MW_confirmed_or_adjacent": 2,
+      "singleton_arc": 4
+    }
+  },
+  "weight_parameters_source": "roti_weight_profiles.json; detector asset contains no weighting coefficients"
+}

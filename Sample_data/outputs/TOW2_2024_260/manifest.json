@@ -1,0 +1,14 @@
+{
+  "manuscript": "IonoRes-Spp_V9(1)_(1).docx",
+  "manuscript_sha256": "f51087bb4c7c1df83a8159f3dffa4a5f0cf73650ae6af08c6c5ca872040efdb6",
+  "case": "tow2",
+  "files": {
+    "common_epochs.csv": "f8dda4636d3a79e0dd2df3b4548383685a4e2b5d2e6b0b1c297fdb66448ef07c",
+    "epoch_errors.csv.gz": "710c96aa0f407382e7dc50ebde646b117bfb44489480f6f987570ea7481855c0",
+    "inputs.json": "8f3e4d2c7098c3ffe909040a89c0aca5ea9b7ff57c9ffe5ba401d66ab476f111",
+    "paper_common_statistics.csv": "5655d4febbea95399e7c22c0cf48ac77c9f63855eac7f51fe8fa31bc25114519",
+    "reference.json": "c9c9d3f6226d10ecfc0c7d38c9f91779cc80a6d58b5c9b3c65b478c5edb18987"
+  },
+  "source": "Accepted current-policy Toolbox solve, IGSG/IRTG/UADG batches; no extra missing-civil-DCB variance",
+  "new_live_experiment": false
+}

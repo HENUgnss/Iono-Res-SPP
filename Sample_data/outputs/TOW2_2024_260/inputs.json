@@ -1,0 +1,108 @@
+{
+  "station": "TOW200AUS",
+  "site": "TOW2",
+  "year": 2024,
+  "doy": 260,
+  "station_day": "TOW2_2024_260",
+  "observation": "TOW2/2024/260/TOW200AUS_R_20242600000_01D_30S_MO.crx.gz",
+  "navigation": "TOW2/2024/260/BRDC00IGS_R_20242600000_01D_MN.rnx.gz",
+  "cnav": "TOW2/2024/260/hour2600.24b_cnav",
+  "additional_navigation": null,
+  "sinex": "TOW2/2024/260/IGS0OPSSNX_20242600000_01D_01D_CRD.SNX.gz",
+  "ionex": {
+    "IGSG": "TOW2/2024/260/IGS0OPSFIN_20242600000_01D_02H_GIM.INX.gz",
+    "IRTG": "TOW2/2024/260/irtg2600.24i.Z",
+    "UADG": "TOW2/2024/260/uadg2600.24i.Z"
+  },
+  "sbas": [
+    "TOW2/2024/260/M1222600.24b.Z"
+  ],
+  "external_dcb": [
+    "TOW2/2024/260/P1P22409_ALL.DCB.Z",
+    "TOW2/2024/260/P1C12409_RINEX.DCB.Z",
+    "TOW2/2024/260/P2C22409_RINEX.DCB.Z"
+  ],
+  "sha256": {
+    "TOW2/2024/260/TOW200AUS_R_20242600000_01D_30S_MO.crx.gz": "305ae11b40ce008012600cef5cccb90c9474038112f855c6c4e2ec0701949a2a",
+    "TOW2/2024/260/BRDC00IGS_R_20242600000_01D_MN.rnx.gz": "c4c70856798be7fbffb0102c112a3127cecd4531b9f9ddd4c1f3059d9494f465",
+    "TOW2/2024/260/IGS0OPSSNX_20242600000_01D_01D_CRD.SNX.gz": "94a5922b0db8da5763e65c25f8f0649a2a6f532ea91c5780bac12456012c762d",
+    "TOW2/2024/260/P1P22409_ALL.DCB.Z": "cc24bb512e34615b2ccb910dd29d891c33d9b57427cc73e99586a1449ff80b9a",
+    "TOW2/2024/260/P1C12409_RINEX.DCB.Z": "174b29b08dfee4ec0bd7708163c0660200ee0c7a0e5b5d1fb4f077dfba4de604",
+    "TOW2/2024/260/P2C22409_RINEX.DCB.Z": "4c0e2fa983cb93f68fd164b790708a6deb95a6199912f98f882c1e90f10bfdf4",
+    "TOW2/2024/260/M1222600.24b.Z": "576ad871f99454517d0e2074c3e5ee80975f123c0685c81ab7cd7d1431560ef2",
+    "TOW2/2024/260/IGS0OPSFIN_20242600000_01D_02H_GIM.INX.gz": "9174c29e9a112bc13c528d3e057fde9ec9120d6be7cc86030358e6114ed119b1",
+    "TOW2/2024/260/irtg2600.24i.Z": "0775fefbfdcd08348662368e5322ca6ce2b420af210e7579d6ebe1ef35951861",
+    "TOW2/2024/260/uadg2600.24i.Z": "634d673da70808fe9cfadf4a523ee3aabd1b441a6d013571ac0db72055fbd8e5",
+    "TOW2/2024/260/hour2600.24b_cnav": "fdf2d27692fed627a3f31b376d9b9b3700029c95f757bae1b3251cbc1e7b1295"
+  },
+  "observation_header": {
+    "CRINEX VERS   / TYPE": "3.0                 COMPACT RINEX FORMAT",
+    "CRINEX PROG / DATE": "RNX2CRX ver.4.1.0                       17-Sep-24 00:00",
+    "RINEX VERSION / TYPE": "3.04           OBSERVATION DATA    M",
+    "PGM / RUN BY / DATE": "ssrcrin-15.6.1x                         20240916 000000 UTC",
+    "COMMENT": "NO FURTHER PHASE SHIFT APPLIED IN THE RINEX ENCODER.",
+    "MARKER NAME": "TOW200AUS",
+    "MARKER NUMBER": "50140M001",
+    "MARKER TYPE": "GEODETIC",
+    "OBSERVER / AGENCY": "GNSS@ga.gov.au      Geoscience Australia",
+    "REC # / TYPE / VERS": "3048330             SEPT POLARX5        5.5.0",
+    "ANT # / TYPE": "09310016            LEIAR25.R3      NONE",
+    "APPROX POSITION XYZ": "-5054583.3955  3275504.1124 -2091538.4656",
+    "ANTENNA: DELTA H/E/N": "0.0033        0.0000        0.0000",
+    "SYS / # / OBS TYPES": "I    4 C5A L5A D5A S5A",
+    "SYS / PHASE SHIFT": "I L5A",
+    "TIME OF FIRST OBS": "2024     9    16     0     0    0.0000000     GPS",
+    "GLONASS COD/PHS/BIS": "C1C    0.000 C1P    0.000 C2C    0.000 C2P    0.000",
+    "SIGNAL STRENGTH UNIT": "DBHZ",
+    "LEAP SECONDS": "18",
+    "GLONASS SLOT / FRQ #": "R25 -5 R26 -6 R29  2",
+    "END OF HEADER": ""
+  },
+  "ionex_headers": {
+    "IGSG": {
+      "available": true,
+      "first_map": "2024-09-16T00:00:00",
+      "last_map": "2024-09-17T00:00:00",
+      "tec_maps": 13,
+      "rms_maps": 13,
+      "satellite_dcb_records": 32
+    },
+    "IRTG": {
+      "available": true,
+      "first_map": "2024-09-16T00:00:00",
+      "last_map": "2024-09-16T23:40:00",
+      "tec_maps": 72,
+      "rms_maps": 72,
+      "satellite_dcb_records": 0
+    },
+    "UADG": {
+      "available": true,
+      "first_map": "2024-09-16T00:00:00",
+      "last_map": "2024-09-17T00:00:00",
+      "tec_maps": 96,
+      "rms_maps": 0,
+      "satellite_dcb_records": 101
+    }
+  },
+  "supplied_reference": {
+    "available": true,
+    "source_type": "supplied same-day IGS SINEX",
+    "source_file": "TOW2/2024/260/IGS0OPSSNX_20242600000_01D_01D_CRD.SNX.gz",
+    "source_sha256": "94a5922b0db8da5763e65c25f8f0649a2a6f532ea91c5780bac12456012c762d",
+    "site": "TOW2",
+    "point": "A",
+    "solution": "3",
+    "epoch": "24:260:43200",
+    "domes": "50140M001",
+    "marker_xyz_m": [
+      -5054583.54357815,
+      3275504.04101227,
+      -2091538.2232141
+    ],
+    "marker_sigma_xyz_m": [
+      0.000905585,
+      0.000622332,
+      0.000477077
+    ]
+  }
+}

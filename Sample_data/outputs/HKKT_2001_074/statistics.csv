@@ -1,0 +1,25 @@
+window,epochs,component,metric,model,label,value_m,reduction_vs_elevation_pct
+figure_720_epochs,720,horizontal,RMSE,elevation,Elevation-dependent weighting,0.421016288820,0.000000000000
+figure_720_epochs,720,horizontal,RMSE,E_plus_ROTI,Elevation- and ROTI-dependent weighting,0.414597959128,1.524484886349
+figure_720_epochs,720,horizontal,P95,elevation,Elevation-dependent weighting,0.618320576150,0.000000000000
+figure_720_epochs,720,horizontal,P95,E_plus_ROTI,Elevation- and ROTI-dependent weighting,0.618320579050,-0.000000469012
+figure_720_epochs,720,horizontal,maximum,elevation,Elevation-dependent weighting,0.654813811000,0.000000000000
+figure_720_epochs,720,horizontal,maximum,E_plus_ROTI,Elevation- and ROTI-dependent weighting,0.654813808000,0.000000458145
+figure_720_epochs,720,vertical,RMSE,elevation,Elevation-dependent weighting,0.535430017875,0.000000000000
+figure_720_epochs,720,vertical,RMSE,E_plus_ROTI,Elevation- and ROTI-dependent weighting,0.507961758328,5.130130666892
+figure_720_epochs,720,vertical,P95,elevation,Elevation-dependent weighting,1.030614871100,0.000000000000
+figure_720_epochs,720,vertical,P95,E_plus_ROTI,Elevation- and ROTI-dependent weighting,0.894054768050,13.250352472039
+figure_720_epochs,720,vertical,maximum,elevation,Elevation-dependent weighting,1.336081136000,0.000000000000
+figure_720_epochs,720,vertical,maximum,E_plus_ROTI,Elevation- and ROTI-dependent weighting,1.170985463000,12.356710124227
+disturbance_180_epochs,180,horizontal,RMSE,elevation,Elevation-dependent weighting,0.333429517984,0.000000000000
+disturbance_180_epochs,180,horizontal,RMSE,E_plus_ROTI,Elevation- and ROTI-dependent weighting,0.312121947420,6.390427186117
+disturbance_180_epochs,180,horizontal,P95,elevation,Elevation-dependent weighting,0.450944309550,0.000000000000
+disturbance_180_epochs,180,horizontal,P95,E_plus_ROTI,Elevation- and ROTI-dependent weighting,0.401806486750,10.896649932014
+disturbance_180_epochs,180,horizontal,maximum,elevation,Elevation-dependent weighting,0.571815760000,0.000000000000
+disturbance_180_epochs,180,horizontal,maximum,E_plus_ROTI,Elevation- and ROTI-dependent weighting,0.452364761000,20.889770334417
+disturbance_180_epochs,180,vertical,RMSE,elevation,Elevation-dependent weighting,0.778264405189,0.000000000000
+disturbance_180_epochs,180,vertical,RMSE,E_plus_ROTI,Elevation- and ROTI-dependent weighting,0.696833606330,10.463127738604
+disturbance_180_epochs,180,vertical,P95,elevation,Elevation-dependent weighting,1.165635868700,0.000000000000
+disturbance_180_epochs,180,vertical,P95,E_plus_ROTI,Elevation- and ROTI-dependent weighting,1.109585352850,4.808578506812
+disturbance_180_epochs,180,vertical,maximum,elevation,Elevation-dependent weighting,1.336081136000,0.000000000000
+disturbance_180_epochs,180,vertical,maximum,E_plus_ROTI,Elevation- and ROTI-dependent weighting,1.170985463000,12.356710124227

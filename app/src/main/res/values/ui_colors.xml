@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ionospp_primary">#125BE8</color>
+    <color name="ionospp_on_primary">#FFFFFF</color>
+    <color name="ionospp_accent">#007E99</color>
+    <color name="ionospp_outline">#DCE5F1</color>
+    <color name="ionospp_surface_soft">#EDF3FC</color>
+    <color name="ionospp_danger">#BA3547</color>
+    <color name="ionospp_on_danger">#FFFFFF</color>
+    <color name="ionospp_header_text_secondary">#C5D7FA</color>
+    <color name="ionospp_plot_grid">#DFE7F1</color>
+    <color name="ionospp_plot_axis">#91A3BB</color>
+</resources>

@@ -1,0 +1,36 @@
+{
+  "archived_configuration_sha256": "6dc1b07691525a9f36363f59f229927df7684c605d45c02e47df1d571396d112",
+  "recovery": "Numerical controls recovered from the retained historical configuration. Exact original archived configuration bytes were not found. Only schema spelling and product paths were adapted. Historical run manifests are outside this public distribution.",
+  "path_base": "RADIX-IonoRes-Spp-main release root",
+  "files": {
+    "igs01_2001_satellites.atx": {
+      "sha256": "649de753c359360aa18deb24128383845bbdf2167b00518b5ef619ffbcd8d033"
+    },
+    "met.csv": {
+      "sha256": "811f23126d39fc5b1df00fb727c51ed3391857c1388858a77e43a487dae4790a"
+    },
+    "hkkt0740.01o": {
+      "sha256": "c03bef3b70d307b4e5164b9a8f26cc8b314c47cd344b7e4c31bee9aa3127bc92"
+    },
+    "hkkt0740.01n": {
+      "sha256": "7384f957c87903ee81eded78050ebbe47496bf0580baafbc26ff2fea86f61bc7"
+    },
+    "P1C10103.DCB": {
+      "sha256": "63e302369d78c896ad7d6281556e9c211c80b260a7726208c6e4f33bffe0d749"
+    },
+    "igs11054.sp3": {
+      "sha256": "0a72bfdd7a530435becb66c37fbd9fc21b3856aee4733ea0475f6b27940082c3"
+    },
+    "igs11054.clk": {
+      "sha256": "a6792a0c0ddf33dc1b81a537240967b3a81ae8a64c28a620d98d4543db9cf7be"
+    },
+    "roti_precise_configuration.native": {
+      "sha256": "3c41b6be730d81252c5ff12378e000c0b65fa22e405fd126d0d557b6e7548e8f"
+    }
+  },
+  "historical_numerical_control": {
+    "date": "2026-11-03",
+    "sha256": "e3a463e9a1363de34dc9fa377b7327b762659a6de5c9c5f92d59b7a3c9044a09",
+    "distributed": false
+  }
+}

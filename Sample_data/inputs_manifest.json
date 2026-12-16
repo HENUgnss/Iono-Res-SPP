@@ -1,0 +1,240 @@
+{
+  "schema": "radix-v9-inputs-v1",
+  "files": {
+    "TOW2/2024/260/BRDC00IGS_R_20242600000_01D_MN.rnx.gz": {
+      "case": "tow2",
+      "sha256": "c4c70856798be7fbffb0102c112a3127cecd4531b9f9ddd4c1f3059d9494f465",
+      "bytes": 1311235
+    },
+    "TOW2/2024/260/hour2600.24b_cnav": {
+      "case": "tow2",
+      "sha256": "fdf2d27692fed627a3f31b376d9b9b3700029c95f757bae1b3251cbc1e7b1295",
+      "bytes": 893171
+    },
+    "TOW2/2024/260/IGS0OPSFIN_20242600000_01D_02H_GIM.INX.gz": {
+      "case": "tow2",
+      "sha256": "9174c29e9a112bc13c528d3e057fde9ec9120d6be7cc86030358e6114ed119b1",
+      "bytes": 194191
+    },
+    "TOW2/2024/260/IGS0OPSSNX_20242600000_01D_01D_CRD.SNX.gz": {
+      "case": "tow2",
+      "sha256": "94a5922b0db8da5763e65c25f8f0649a2a6f532ea91c5780bac12456012c762d",
+      "bytes": 100598
+    },
+    "TOW2/2024/260/irtg2600.24i.Z": {
+      "case": "tow2",
+      "sha256": "0775fefbfdcd08348662368e5322ca6ce2b420af210e7579d6ebe1ef35951861",
+      "bytes": 674675
+    },
+    "TOW2/2024/260/M1222600.24b.Z": {
+      "case": "tow2",
+      "sha256": "576ad871f99454517d0e2074c3e5ee80975f123c0685c81ab7cd7d1431560ef2",
+      "bytes": 2386823
+    },
+    "TOW2/2024/260/P1C12409_RINEX.DCB.Z": {
+      "case": "tow2",
+      "sha256": "174b29b08dfee4ec0bd7708163c0660200ee0c7a0e5b5d1fb4f077dfba4de604",
+      "bytes": 6365
+    },
+    "TOW2/2024/260/P1P22409_ALL.DCB.Z": {
+      "case": "tow2",
+      "sha256": "cc24bb512e34615b2ccb910dd29d891c33d9b57427cc73e99586a1449ff80b9a",
+      "bytes": 5761
+    },
+    "TOW2/2024/260/P2C22409_RINEX.DCB.Z": {
+      "case": "tow2",
+      "sha256": "4c0e2fa983cb93f68fd164b790708a6deb95a6199912f98f882c1e90f10bfdf4",
+      "bytes": 6143
+    },
+    "TOW2/2024/260/TOW200AUS_R_20242600000_01D_30S_MO.crx.gz": {
+      "case": "tow2",
+      "sha256": "305ae11b40ce008012600cef5cccb90c9474038112f855c6c4e2ec0701949a2a",
+      "bytes": 6679447
+    },
+    "TOW2/2024/260/uadg2600.24i.Z": {
+      "case": "tow2",
+      "sha256": "634d673da70808fe9cfadf4a523ee3aabd1b441a6d013571ac0db72055fbd8e5",
+      "bytes": 833859
+    },
+    "hkkt/hkkt0740.01m": {
+      "case": "hkkt",
+      "sha256": "7af778ba72a2ae2d522e7056f8d7cf14c1f465ae4ef39b34dcd33bb4f0a4bd61",
+      "bytes": 59450
+    },
+    "hkkt/hkkt0740.01n": {
+      "case": "hkkt",
+      "sha256": "7384f957c87903ee81eded78050ebbe47496bf0580baafbc26ff2fea86f61bc7",
+      "bytes": 101598
+    },
+    "hkkt/hkkt0740.01o": {
+      "case": "hkkt",
+      "sha256": "c03bef3b70d307b4e5164b9a8f26cc8b314c47cd344b7e4c31bee9aa3127bc92",
+      "bytes": 10810807
+    },
+    "hkkt/HKKT_2001_coordinates_and_antenna_parameters/HKKT_2001_station_parameters.json": {
+      "case": "hkkt",
+      "sha256": "5aae65f51c205b4b61ec9ec8e18e9c5b0ecec9a4277fc3c8f77fe16b82d06544",
+      "bytes": 1343
+    },
+    "hkkt/HKKT_2001_coordinates_and_antenna_parameters/HKKT_reference_coordinates.txt": {
+      "case": "hkkt",
+      "sha256": "e33a33a067eece14e984d7001bcad5efd83f58c003f64733a7075e441fce5e09",
+      "bytes": 716
+    },
+    "hkkt/HKKT_2001_coordinates_and_antenna_parameters/LEIAT504_NONE_igs01_PCO.txt": {
+      "case": "hkkt",
+      "sha256": "c830b8ebf8b526e52ac97eb5e701424d2bfb5009f5734b62c65c9c7da2407c74",
+      "bytes": 488
+    },
+    "hkkt/HKKT_2001_coordinates_and_antenna_parameters/LEIAT504_NONE_igs01_relative_phase_calibration.csv": {
+      "case": "hkkt",
+      "sha256": "72d9e53d8c9b13aabc331c4a3cfbad8cfe2ef330d00b4abbdb489df6f2ebfdc1",
+      "bytes": 294
+    },
+    "hkkt/HKKT_2001_coordinates_and_antenna_parameters/README.txt": {
+      "case": "hkkt",
+      "sha256": "dc7ad52983995245c5808792868db7a79cfd1d0f645f29edeb1657e491b5cd7f",
+      "bytes": 2096
+    },
+    "hkkt/igs01_2001_satellites.atx": {
+      "case": "hkkt",
+      "sha256": "649de753c359360aa18deb24128383845bbdf2167b00518b5ef619ffbcd8d033",
+      "bytes": 41249
+    },
+    "hkkt/igs11054.clk": {
+      "case": "hkkt",
+      "sha256": "a6792a0c0ddf33dc1b81a537240967b3a81ae8a64c28a620d98d4543db9cf7be",
+      "bytes": 2084090
+    },
+    "hkkt/igs11054.sp3": {
+      "case": "hkkt",
+      "sha256": "0a72bfdd7a530435becb66c37fbd9fc21b3856aee4733ea0475f6b27940082c3",
+      "bytes": 174242
+    },
+    "hkkt/met.csv": {
+      "case": "hkkt",
+      "sha256": "811f23126d39fc5b1df00fb727c51ed3391857c1388858a77e43a487dae4790a",
+      "bytes": 54769
+    },
+    "hkkt/P1C10103.DCB": {
+      "case": "hkkt",
+      "sha256": "63e302369d78c896ad7d6281556e9c211c80b260a7726208c6e4f33bffe0d749",
+      "bytes": 1715
+    },
+    "hkkt/P1P20103.DCB.Z": {
+      "case": "hkkt",
+      "sha256": "2d787cb1a24ef54fb4ecfee0730ea79bf12e7d60172b4425f9bfaafc748be3e9",
+      "bytes": 569
+    },
+    "hkkt/recovery_manifest.json": {
+      "case": "hkkt",
+      "sha256": "88b813761acceb54048d279c026e72c6075ec7edd67bd56cc2c5709ebab2663d",
+      "bytes": 1578
+    },
+    "hkkt/roti_precise_configuration.native": {
+      "case": "hkkt",
+      "sha256": "3c41b6be730d81252c5ff12378e000c0b65fa22e405fd126d0d557b6e7548e8f",
+      "bytes": 355
+    },
+    "rt_data/test3/BRDC00IGS_R_20263100000_01D_MN.rnx": {
+      "case": "phone",
+      "sha256": "b0dcb715f80957626a3fa8b57f01e268ea9414c12fdd3a900831a65c4b77db5f",
+      "bytes": 10966927
+    },
+    "rt_data/test3/BRDM00DLR_S_20263100000_01D_MN.rnx": {
+      "case": "phone",
+      "sha256": "186a5fa37432309db5c79efe1f6e2039a28079cdb9ec424f705d138bae6feaab",
+      "bytes": 8061894
+    },
+    "rt_data/test3/Final_RTK_WGS84_reference.csv": {
+      "case": "phone",
+      "sha256": "d1ffc614b9a945a7469a5320013237af139421540a2faeaa03f9cca4e791974a",
+      "bytes": 433
+    },
+    "rt_data/test3/redmi_k60_ultra/2/gnss_log/gnss_log_2026_11_06_15_42_08.txt": {
+      "case": "phone",
+      "sha256": "828bd6703541fdaacea5d7e3ef1877878cbb8e644023ae36127e52d7f852ccbb",
+      "bytes": 286841301
+    },
+    "rt_data/test3/redmi_k60_ultra/2/gnss_log/gnss_log_2026_11_06_15_42_08.txt.nav.rnx": {
+      "case": "phone",
+      "sha256": "70ee95d87b1d5b88ae8b43915ee5568c4b7f2d2348a092fa245daeedfb2f6675",
+      "bytes": 2353326
+    },
+    "rt_data/test3/redmi_k60_ultra/2/gnss_log/gnss_log_2026_11_06_15_42_08.txt.obs.rnx": {
+      "case": "phone",
+      "sha256": "ee16f19d9b51c12323ffe54b4865ec6948ba65f9a39cfe768b33d105437850a4",
+      "bytes": 188586097
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/diagnostics/ntrip_rtcm3.bin": {
+      "case": "phone",
+      "sha256": "1d1114f828dbea793253edfaa6d38a26c3a221256f40a8f71b79c3e708fc2bdd",
+      "bytes": 9031925
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/epochs.csv": {
+      "case": "phone",
+      "sha256": "7d506d79f9e3e2c744cafe48ae62bd5180f729bfdabeaa0a7d263c7df80c982f",
+      "bytes": 2658439
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/events.csv": {
+      "case": "phone",
+      "sha256": "837278f83283367c86e78dd5135ac956e3526563342797eeb603d9c0e9941840",
+      "bytes": 10504
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/failures.csv": {
+      "case": "phone",
+      "sha256": "c209330aad338bbc371d719e6c3494e81d1221f3a74f08adc23fcfffdf31d161",
+      "bytes": 278
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/manifest.json": {
+      "case": "phone",
+      "sha256": "163cbbc6d2d04d6a343389e300f9c65ea76bc41b30613886feac5ba985798bac",
+      "bytes": 8381
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/model_results.csv": {
+      "case": "phone",
+      "sha256": "fe9de7439f33d7d16aa650f80d7c5482dbdc992b1b979de538965af1fa077b26",
+      "bytes": 72962384
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/nav_snapshots.csv": {
+      "case": "phone",
+      "sha256": "659c11a7b0ca690a5b3086d8b9f2e5349d57bd06e385713d4c3fcc40385aec2f",
+      "bytes": 5098255
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/products/2901627c566558a9252ea85aef89d7ce647a3b143303074b6d3c3cdab517006a.ionex": {
+      "case": "phone",
+      "sha256": "2901627c566558a9252ea85aef89d7ce647a3b143303074b6d3c3cdab517006a",
+      "bytes": 1679335
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/products/513a803f8c0d899842a7b339f0226a41bdca3c54c1b86438b703dba555327528.ionex": {
+      "case": "phone",
+      "sha256": "513a803f8c0d899842a7b339f0226a41bdca3c54c1b86438b703dba555327528",
+      "bytes": 1421263
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/products/5b36a1e1a556093adb1c6cfb2000356f9a479f42d8f5e30864f4af8e11f0f2f8.ionex": {
+      "case": "phone",
+      "sha256": "5b36a1e1a556093adb1c6cfb2000356f9a479f42d8f5e30864f4af8e11f0f2f8",
+      "bytes": 1614817
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/products/89568efc88a3cd75b8e35fdab5ff2b38dccc18ff032b20dc59c2e28d81ff8427.ionex": {
+      "case": "phone",
+      "sha256": "89568efc88a3cd75b8e35fdab5ff2b38dccc18ff032b20dc59c2e28d81ff8427",
+      "bytes": 1743853
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/products/98ff0ef1727db899fdf4ccbb2d6abbf562d84f021838af540e00e7d23f9e1b3e.ionex": {
+      "case": "phone",
+      "sha256": "98ff0ef1727db899fdf4ccbb2d6abbf562d84f021838af540e00e7d23f9e1b3e",
+      "bytes": 1550299
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/products/ddcbe902408c3c0a7405521dd4efcb8e83928b0bf1ebbe31b156404d1252a94d.ionex": {
+      "case": "phone",
+      "sha256": "ddcbe902408c3c0a7405521dd4efcb8e83928b0bf1ebbe31b156404d1252a94d",
+      "bytes": 1485781
+    },
+    "rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/solutions.csv": {
+      "case": "phone",
+      "sha256": "7295c86890f1cbcaa8d155b0228c6cd135b21b4173cef62ded0a5b5a5f10f0f2",
+      "bytes": 8908837
+    }
+  }
+}

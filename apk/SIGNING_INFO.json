@@ -1,0 +1,31 @@
+{
+  "application_id": "com.ionores.spp",
+  "version_name": "1.0",
+  "version_code": 1,
+  "min_sdk": 24,
+  "key_algorithm": "RSA",
+  "key_size_bits": 4096,
+  "certificate_subject": "CN=IonoRes-Spp Release",
+  "certificate_sha256": "b2d5f0f44f531a313c0d571e16345832d6db7c254adf86aa6d725cbfa0a16b2f",
+  "certificate_not_before": "2026-12-16T14:13:40Z",
+  "certificate_not_after": "2054-05-03T14:13:40Z",
+  "signed_apk_sha256": "6db425ee848e84988608272661626026e4dae3b9cee06f92788c0b8370e5d22c",
+  "signature_v2_verified": true,
+  "signature_v3_verified": true,
+  "alignment_verified": true,
+  "all_payload_bytes_unchanged": true,
+  "apk": "IonoRes-Spp-1.0-release-signed.apk",
+  "public_certificate": "IonoRes-Spp-release-certificate.pem",
+  "unsigned_apk_sha256": "5d6fc3d6f473bfca0b55f6219db1b7d32968dd2f9699e4069a111401d25849c1",
+  "language": "en",
+  "build_date": "2026-12-17",
+  "publisher_identity_retained": true,
+  "previous_signed_apk_sha256": "832cd59c649cc977edab2238ea5e96c02e48f320b891bbee01877a90bcb06264",
+  "source_fingerprint": "958945061e9e17106fa01000c198da0f4f77058d1e52a049161f636b1e4333cb",
+  "payload_entries_compared": 992,
+  "authored_cjk_ui_messages": 0,
+  "dependency_unicode_domain_regex_constants": 4,
+  "android_resource_locale_filter": [
+    "en"
+  ]
+}

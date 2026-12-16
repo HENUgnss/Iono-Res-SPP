@@ -1,0 +1,2 @@
+﻿source,num_fixed,antenna_slant_height_m_entered_in_receiver,projection_easting_m,projection_northing_m,WGS84_latitude_deg,WGS84_longitude_deg,WGS84_ellipsoidal_height_m,ECEF_X_m,ECEF_Y_m,ECEF_Z_m,sigma_e_m,sigma_n_m,sigma_h_m,planar_rms_m,three_dim_rms_m
+Final.dat,15,1.02,483297.2057,3854499.473,34.81874148,113.817434,67.32193333,-2116839.65,4795565.417,3621415.113,0.030414909,0.019129882,0.075894162,0.034712406,0.081122623

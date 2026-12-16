@@ -1,0 +1,310 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/ionospp_navy"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        android:minHeight="?attr/actionBarSize"
+        app:titleTextColor="@color/white"
+        app:subtitleTextColor="@color/ionospp_header_text_secondary" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_marginTop="16dp"
+        android:visibility="gone"
+        android:id="@+id/progressContainer">
+        <ProgressBar
+            android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="32dp"
+            android:layout_marginRight="32dp"
+            android:max="100"
+            android:progress="0" />
+        <TextView
+            android:id="@+id/progressText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Calculating..."
+            android:textAppearance="@style/TextAppearance.IonoSpp.Body" />
+    </LinearLayout>
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="16dp"
+        android:clipToPadding="false">
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="0dp"
+                android:paddingBottom="16dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintWidth_max="760dp">
+                <LinearLayout style="@style/IonoSpp.Card">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_chart_options"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Section"
+                        android:layout_marginBottom="12dp"
+                        android:accessibilityHeading="true" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/buttonSelectModels"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:text="Select strategies"
+                        style="@style/Widget.IonoSpp.Button.Secondary" />
+                    <CheckBox
+                        android:id="@+id/checkRotiGpsOnly"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="false"
+                        android:text="GPS only"
+                        android:textSize="14sp"
+                        android:minHeight="48dp"
+                        android:textColor="@color/ionospp_text_primary" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/buttonToggleRoti"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ROTI options • Off"
+                        style="@style/Widget.IonoSpp.Button.Text" />
+                    <LinearLayout
+                        android:id="@+id/rotiOptions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="ROTI requires GPS IF12 and a 15° elevation mask."
+                            android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/roti_weighting_heading"
+                            android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                        <Spinner
+                            android:id="@+id/spinnerRotiMode"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="52dp"
+                            android:spinnerMode="dropdown" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/roti_weight_model_heading"
+                            android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                        <Spinner
+                            android:id="@+id/spinnerRotiWeight"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="52dp"
+                            android:spinnerMode="dropdown" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonImportRotiConfiguration"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone"
+                            android:text="@string/import_roti_precise_configuration"
+                            style="@style/Widget.IonoSpp.Button.Secondary" />
+                        <TextView
+                            android:id="@+id/textRotiConfiguration"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone"
+                            android:text="@string/roti_precise_configuration_hint"
+                            android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/roti_cycle_slip_heading"
+                            android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                        <Spinner
+                            android:id="@+id/spinnerRotiQc"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="52dp"
+                            android:spinnerMode="dropdown" />
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/textExternalDcbPolicy"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="External DCB policy: disabled"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonCalculate"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Calculate"
+                            style="@style/Widget.IonoSpp.Button" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/buttonCancelCalculation"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:enabled="false"
+                            android:text="Cancel"
+                            style="@style/Widget.IonoSpp.Button.Secondary" />
+                    </LinearLayout>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/buttonViewModels"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Visible models"
+                        android:enabled="false"
+                        style="@style/Widget.IonoSpp.Button.Secondary" />
+                    <TextView
+                        android:id="@+id/textResultModeSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text=""
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                </LinearLayout>
+                <LinearLayout style="@style/IonoSpp.Card">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ENU East Error / Deviation"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="4dp"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartLat"
+                        android:layout_width="match_parent"
+                        android:layout_height="250dp"
+                        android:layout_marginBottom="6dp" />
+                    <TextView
+                        android:id="@+id/textEastStats"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="RMS/STD Statistics"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                </LinearLayout>
+                <LinearLayout style="@style/IonoSpp.Card">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ENU North Error / Deviation"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="4dp"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartLon"
+                        android:layout_width="match_parent"
+                        android:layout_height="250dp"
+                        android:layout_marginBottom="6dp" />
+                    <TextView
+                        android:id="@+id/textNorthStats"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="RMS/STD Statistics"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                </LinearLayout>
+                <LinearLayout style="@style/IonoSpp.Card">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ENU Up Error / Deviation"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="4dp"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartHeight"
+                        android:layout_width="match_parent"
+                        android:layout_height="250dp"
+                        android:layout_marginBottom="6dp" />
+                    <TextView
+                        android:id="@+id/textUpStats"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="RMS/STD Statistics"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                </LinearLayout>
+                <LinearLayout style="@style/IonoSpp.Card">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="3D Error / Deviation"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="4dp"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chart3d"
+                        android:layout_width="match_parent"
+                        android:layout_height="250dp"
+                        android:layout_marginBottom="6dp" />
+                    <TextView
+                        android:id="@+id/text3dStats"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text="RMS/STD Statistics"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                </LinearLayout>
+                <LinearLayout style="@style/IonoSpp.Card">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="PDOP"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="4dp"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartPdop"
+                        android:layout_width="match_parent"
+                        android:layout_height="250dp"
+                        android:layout_marginBottom="16dp" />
+                </LinearLayout>
+                <LinearLayout style="@style/IonoSpp.Card">
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Valid Satellites per Epoch"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="4dp"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/chartNsat"
+                        android:layout_width="match_parent"
+                        android:layout_height="250dp"
+                        android:layout_marginBottom="16dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</LinearLayout>

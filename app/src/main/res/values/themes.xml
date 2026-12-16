@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.IonoSpp" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ionospp_primary</item>
+        <item name="colorPrimaryVariant">@color/ionospp_navy_dark</item>
+        <item name="colorOnPrimary">@color/ionospp_on_primary</item>
+        <item name="colorSecondary">@color/ionospp_accent</item>
+        <item name="colorOnSecondary">@color/ionospp_surface</item>
+        <item name="colorSurface">@color/ionospp_surface</item>
+        <item name="colorOnSurface">@color/ionospp_text_primary</item>
+        <item name="colorOnBackground">@color/ionospp_text_primary</item>
+        <item name="colorError">@color/ionospp_danger</item>
+        <item name="android:colorBackground">@color/ionospp_page_background</item>
+        <item name="android:windowBackground">@color/ionospp_page_background</item>
+        <item name="android:textColorPrimary">@color/ionospp_text_primary</item>
+        <item name="android:textColorSecondary">@color/ionospp_text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:statusBarColor">@color/ionospp_navy_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/ionospp_navy_dark</item>
+        <item name="materialButtonStyle">@style/Widget.IonoSpp.Button.Secondary</item>
+        <item name="spinnerStyle">@style/Widget.IonoSpp.Spinner</item>
+    </style>
+    <style name="Theme.IonoSpp.NoActionBar" parent="Theme.IonoSpp" />
+</resources>

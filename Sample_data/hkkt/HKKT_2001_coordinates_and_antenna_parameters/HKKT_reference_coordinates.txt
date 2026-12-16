@@ -1,0 +1,15 @@
+HKKT / Kam Tin / 23006M001
+Official site-log monument / marker ECEF XYZ (metres)
+Reference frame: ITRF96, reference epoch 1998:121
+X -2405143.8990
+Y  5385195.2549
+Z  2420032.5440
+
+2001 equipment:
+Receiver LEICA CRS1000, serial number 23275
+Antenna LEIAT504 NONE, no radome, reference point BPA
+Marker -> ARP: N +0.0000 m, E +0.0000 m, U +0.0083 m
+Antenna installed 2000-10-05 11:30 UTC; removed 2004-12-21 23:59 UTC
+
+WARNING: Site log says Approximate Position. The reference epoch is 1998:121, NOT March 2001. Do not claim this is a verified precise daily truth coordinate. Adjust for reference frame/epoch if centimeter-level comparison is required.
+Source: https://www.geodetic.gov.hk/common/SiteLog/HKKT_log.txt

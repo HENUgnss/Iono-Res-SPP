@@ -1,0 +1,44 @@
+{
+  "station": "HKKT",
+  "station_name": "Kam Tin",
+  "domes": "23006M001",
+  "coordinate_type": "monument_marker_ecef_m",
+  "coordinate_reference": "ITRF96",
+  "coordinate_epoch": "1998:121",
+  "coordinate_is_contemporaneous_2001_precision_truth": false,
+  "marker_ecef_m": {
+    "x": -2405143.899,
+    "y": 5385195.2549,
+    "z": 2420032.544
+  },
+  "site_log_geodetic": {
+    "lat_dms": "22 26 41.66190 N",
+    "lon_dms": "114 03 59.63435 E",
+    "ellipsoid_height_approx_m": 34.6
+  },
+  "receiver_2001": {
+    "type": "LEICA CRS1000",
+    "serial": "23275",
+    "start_utc": "2000-10-05T11:30:00Z",
+    "end_utc": "2002-09-05T23:59:00Z"
+  },
+  "antenna_2001": {
+    "antenna_type": "LEIAT504",
+    "radome": "NONE",
+    "reference_point": "BPA",
+    "start_utc": "2000-10-05T11:30:00Z",
+    "end_utc": "2004-12-21T23:59:00Z",
+    "marker_to_arp_neu_m": {
+      "north": 0.0,
+      "east": 0.0,
+      "up": 0.0083
+    },
+    "true_north_alignment_deg": 0.0
+  },
+  "references": {
+    "site_log": "https://www.geodetic.gov.hk/common/SiteLog/HKKT_log.txt",
+    "historical_relative_igs_pcv": "https://files.igs.org/pub/station/general/igs_01.pcv",
+    "historical_igs_antex": "https://files.igs.org/pub/station/general/igs_01.atx",
+    "IGS_product_compatibility": "https://files.igs.org/pub/resource/pubs/UsingIGSProductsVer21_cor.pdf"
+  }
+}

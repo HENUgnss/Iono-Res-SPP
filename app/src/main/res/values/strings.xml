@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IonoRes-Spp</string>
+    <string name="brand_subtitle">GNSS · Ionospheric positioning</string>
+    <string name="ionosphere_strategy">Ionospheric processing strategy</string>
+    <string name="tab_realtime">Realtime</string>
+    <string name="tab_post_process">Post-process</string>
+    <string name="tab_gnss_log">GNSS log</string>
+    <string name="title_realtime">Realtime positioning</string>
+    <string name="title_post_process">Post-processing</string>
+    <string name="subtitle_post_process">Import observations, match supporting data and compare results.</string>
+    <string name="title_log">GNSS log</string>
+    <string name="section_session">Session controls</string>
+    <string name="section_recording">Session recording</string>
+    <string name="section_observations">01  Observation data</string>
+    <string name="section_supporting">02  Supporting data</string>
+    <string name="section_processing">03  Calculation</string>
+    <string name="section_reception">Reception &amp; preview</string>
+    <string name="section_file_recording">File recording</string>
+    <string name="section_live_stream">Live measurements</string>
+    <string name="section_chart_options">Processing options</string>
+    <string name="chart_title">Strategy comparison</string>
+</resources>

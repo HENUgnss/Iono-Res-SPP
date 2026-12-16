@@ -1,0 +1,100 @@
+plugins {
+    id 'com.android.application'
+}
+
+def realtimeSourceDigest = java.security.MessageDigest.getInstance('SHA-256')
+def realtimeSourceFiles = fileTree(projectDir) {
+    include 'src/main/java/**/*.java'
+    include 'src/main/cpp/**/*.cpp'
+    include 'src/main/cpp/**/*.h'
+    include 'src/main/cpp/CMakeLists.txt'
+    include 'src/main/assets/roti_qc_profiles.json'
+    include 'src/main/assets/roti_weight_profiles.json', 'src/main/assets/roti_joint_profiles.json'
+    include 'src/main/cpp/third_party/roti_cycle_slip/provenance.json'
+    include 'build.gradle'
+}.files.sort { a, b -> a.path <=> b.path }
+realtimeSourceFiles.each { sourceFile ->
+    realtimeSourceDigest.update(projectDir.toPath().relativize(sourceFile.toPath())
+            .toString().replace('\\', '/').getBytes('UTF-8'))
+    realtimeSourceDigest.update(sourceFile.bytes)
+}
+def realtimeSourceFingerprint = realtimeSourceDigest.digest().encodeHex().toString()
+def buildUtcFormat = new java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'")
+buildUtcFormat.setTimeZone(TimeZone.getTimeZone('UTC'))
+def ionoSppBuildUtc = buildUtcFormat.format(new Date())
+
+android {
+    namespace 'com.ionores.spp'
+    compileSdk 34
+    buildToolsVersion '36.0.0'
+    ndkVersion '28.2.13676358'
+
+    androidResources {
+        localeFilters += ['en']
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    defaultConfig {
+        applicationId "com.ionores.spp"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+        buildConfigField "String", "SOURCE_FINGERPRINT", "\"${realtimeSourceFingerprint}\""
+        buildConfigField "boolean", "CPP_CORE", "true"
+        buildConfigField "String", "BUILD_UTC", "\"${ionoSppBuildUtc}\""
+        buildConfigField "String", "REALTIME_CHAIN_VERSION", "\"realtime-spp-v20-sf-selection-stability\""
+
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_STL=c++_static"
+            }
+        }
+
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.10.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.6.2'
+    implementation 'org.apache.commons:commons-compress:1.26.2'
+    // MPAndroidChart is resolved through JitPack.
+    // If v3.1.0 cannot be resolved, alternatives include v3.2.0-beta.1 or v3.0.3.
+    implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+}

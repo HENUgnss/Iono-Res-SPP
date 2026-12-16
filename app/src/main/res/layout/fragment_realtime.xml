@@ -1,0 +1,276 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintWidth_max="760dp">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/title_realtime"
+                android:textAppearance="@style/TextAppearance.IonoSpp.Title" />
+            <TextView
+                android:id="@+id/tvRealTimeStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Select a navigation source or configure NTRIP. Location permission is required."
+                android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+            <LinearLayout style="@style/IonoSpp.Card">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_session"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Section"
+                    android:layout_marginBottom="12dp"
+                    android:accessibilityHeading="true" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStartRealTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Start Realtime SPP"
+                    style="@style/Widget.IonoSpp.Button" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStopRealTime"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="Stop Realtime SPP"
+                    android:visibility="gone"
+                    style="@style/Widget.IonoSpp.Button.Stop" />
+                <TextView
+                    android:id="@+id/tvRtGimStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="RT-GIM Product: IRTG | not downloaded"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Caption"
+                    android:background="@drawable/bg_surface_soft"
+                    android:padding="12dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAdvancedSettingsToggle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:text="Advanced Settings"
+                    style="@style/Widget.IonoSpp.Button.Text" />
+                <LinearLayout
+                    android:id="@+id/layoutAdvancedSettings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    android:background="@drawable/bg_surface_soft"
+                    android:padding="12dp">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNtripSettings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="NTRIP Settings"
+                        style="@style/Widget.IonoSpp.Button.Secondary" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:text="Real-Time GIM Product"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+                    <Spinner
+                        android:id="@+id/spinnerRtGimProduct"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:minHeight="52dp"
+                        android:spinnerMode="dropdown" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Elevation Mask (deg)"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                    <EditText
+                        android:id="@+id/etElMaskDeg"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:hint="Default: 15°"
+                        android:inputType="numberDecimal"
+                        android:text="15"
+                        android:minHeight="48dp"
+                        android:textSize="14sp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="SNR mask (dB-Hz)"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                    <Spinner
+                        android:id="@+id/spinnerSnrThreshold"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:minHeight="52dp"
+                        android:spinnerMode="dropdown" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Warm-up epochs"
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                    <Spinner
+                        android:id="@+id/spinnerWarmupEpochs"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:minHeight="52dp"
+                        android:spinnerMode="dropdown" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchRecordRealtimeResults"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="Record realtime SPP results"
+                        android:minHeight="48dp"
+                        android:textSize="14sp"
+                        android:textColor="@color/ionospp_text_primary" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:text="Automatically saves realtime SPP results and processing details for later analysis."
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchMultiModelResearch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="false"
+                        android:text="Multi-model research mode"
+                        android:minHeight="48dp"
+                        android:textSize="14sp"
+                        android:textColor="@color/ionospp_text_primary" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="Sequentially solves the same GNSS epoch with selected ionospheric processing strategies. The primary strategy remains on screen; all outcomes are recorded."
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchControlledComparison"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:enabled="false"
+                        android:text="STRICT controlled comparison"
+                        android:minHeight="48dp"
+                        android:textSize="14sp"
+                        android:textColor="@color/ionospp_text_primary" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="Research only. On: common seed and observation set, with cross-epoch quarantine disabled. Off: OPERATIONAL product feedback behavior."
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSelectResearchModels"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:enabled="false"
+                        android:text="Select Research Models"
+                        style="@style/Widget.IonoSpp.Button.Secondary" />
+                    <TextView
+                        android:id="@+id/tvResearchModelsSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:text="Multi-model research mode is off."
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switchFullGnssTracking"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="false"
+                        android:text="Full GNSS tracking for research"
+                        android:minHeight="48dp"
+                        android:textSize="14sp"
+                        android:textColor="@color/ionospp_text_primary" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:text="Android 12 or later. Improves measurement continuity but increases power use and device temperature."
+                        android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout style="@style/IonoSpp.Card">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/section_recording"
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Section"
+                    android:layout_marginBottom="12dp"
+                    android:accessibilityHeading="true" />
+                <TextView
+                    android:id="@+id/tvRealtimeRecordStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:text="Realtime SPP result logging: No saved results."
+                    android:textAppearance="@style/TextAppearance.IonoSpp.Caption" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnExportRealtimeSession"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:enabled="false"
+                    android:maxLines="2"
+                    android:text="Export Latest Realtime SPP Results"
+                    style="@style/Widget.IonoSpp.Button.Text" />
+            </LinearLayout>
+            <com.ionores.spp.RealtimeTrajectoryView
+                android:id="@+id/realtimeTrajectoryView"
+                android:layout_width="match_parent"
+                android:layout_height="260dp"
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_surface"
+                android:clipToOutline="true" />
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Result"
+                android:textAppearance="@style/TextAppearance.IonoSpp.Section" />
+            <TextView
+                android:id="@+id/tvResultRealtime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:freezesText="false"
+                android:saveEnabled="false"
+                android:background="@drawable/bg_surface_soft"
+                android:fontFamily="monospace"
+                android:minHeight="200dp"
+                android:padding="14dp"
+                android:text="Waiting..."
+                android:textAppearance="@style/TextAppearance.IonoSpp.Body"
+                android:textSize="12sp"
+                android:lineSpacingExtra="3dp"
+                android:textColor="@color/ionospp_text_primary"
+                android:textIsSelectable="true" />
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
