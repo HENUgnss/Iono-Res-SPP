@@ -1,48 +1,70 @@
 # RADIX-IonoRes-Spp
 
-**Modern ionospheric information for real-time, multi-GNSS single point positioning on Android.**
+**RADIX-IonoRes-Spp (IonoRes-Spp)** is an open-source toolbox for applying modern ionospheric information in multi-GNSS single point positioning (SPP). It processes raw Android GNSS measurements in real time and RINEX observations on the desktop. The Android application and standalone C++17 Toolbox share the same pseudorange positioning engine.
 
-RADIX-IonoRes-Spp (IonoRes-Spp) is a research toolbox that applies modern broadcast ionospheric models and real-time global ionospheric maps directly to raw smartphone GNSS measurements. It runs correction strategies in parallel on the same incoming observations, helping researchers measure how ionospheric information changes positioning accuracy. An Android application and a standalone C++ Toolbox share the pseudorange positioning engine.
+[Quick start](#quick-start) · [Paper experiments](#paper-experiments) · [Build from source](#build-from-source) · [User manual](docs/RADIX-IonoRes-Spp_User_Manual_EN.pdf) · [Releases](https://github.com/HENUgnss/Iono-Res-SPP/releases) · [License](LICENSE)
 
-The distribution includes source code, a publisher-signed Android APK, an English user manual, and the inputs, per-epoch results and figures for the three experiments in **IonoRes-Spp_V9(1)_(1)**. Software version: **1.0**. English manual: **release-aligned supplied edition**.
+## Key features
 
-## What the toolbox provides
+- **Multi-GNSS processing.** Estimate receiver position from GPS, GLONASS, Galileo, BeiDou and QZSS pseudoranges using weighted least squares. Available signals and navigation messages depend on the handset and input data.
+- **Modern ionospheric information.** Apply GPS and BeiDou Klobuchar models, BDGIM, NeQuick-G, NTCM-G, GIM/RT-GIM products including IRTG and UADG, and applicable SBAS ionospheric grids. Dual-frequency options include fixed IF12 pairs and adaptive IFLC-Auto selection.
+- **Shared-observation strategy comparisons.** Run several strategies on incoming observations and record positions, input traces, satellite sets, availability and failures. Evaluate accuracy using an independent reference and an explicitly defined comparison domain.
+- **Elevation- and ROTI-dependent weighting.** Use optional GPS L1/L2 ionosphere-free post-processing with precise products and satellite-specific disturbance information to adjust code-observation weights.
+- **Recording and offline processing.** Record raw measurements and RINEX OBS/NAV, convert phone logs, replay recorded sessions, and export positioning results and accuracy statistics as CSV and SVG.
+- **Android and desktop interfaces.** Use the Android application, the GNU/CMake command-line Toolbox, or the optional Python/Tk desktop GUI.
 
-| Capability | Implementation and purpose |
+Correction-model selection and constellation selection are separate settings. A model is usable only when its required parameters, signals and products are available. NavIC navigation decoding is diagnostic; it does not add NavIC positioning.
+
+## Processing workflow
+
+```mermaid
+flowchart TD
+    PHONE["Android raw GNSS measurements"] --> PREP["Observation and navigation preparation"]
+    RINEX["Recorded RINEX OBS / NAV"] --> PREP
+    PRODUCTS["Broadcast parameters, GIM and SBAS products"] --> CORR["Selected ionospheric corrections or IF combinations"]
+    PREP --> CORR
+    PHASE["GPS carrier phase and precise products"] --> ROTI["Optional QC and ROTI monitoring"]
+    ROTI --> WEIGHT["Elevation / ROTI-dependent code weights"]
+    CORR --> SPP["Pseudorange SPP: weighted least squares"]
+    WEIGHT --> SPP
+    SPP --> RESULT["Positions, diagnostics and strategy comparisons"]
+    REF["Independent reference coordinates"] --> ERROR["Accuracy statistics and plots"]
+    RESULT --> ERROR
+```
+
+The Android application forms observations and decodes navigation messages on the device. The desktop Toolbox processes recorded files using the shared numerical core. In the ROTI workflow, carrier phase supports quality control and disturbance monitoring; the position solution remains code-based SPP. The RTK measurements in the phone experiment establish reference coordinates.
+
+## Quick start
+
+### Download the official release
+
+Download the complete **v1.0** distribution from [Releases](https://github.com/HENUgnss/Iono-Res-SPP/releases/tag/v1.0):
+
+| Asset | Purpose |
 | --- | --- |
-| Raw Android GNSS processing | Derives pseudoranges and decodes broadcast navigation messages on the device; estimates position with weighted least squares. |
-| Modern ionospheric corrections | GPS Klobuchar (GPSK), BeiDou Klobuchar (BDSK), BDGIM, NeQuick-G and NTCM-G; IRTG/UADG real-time GIM products; applicable SBAS ionospheric grids. |
-| Controlled strategy comparison | Runs multiple strategies on shared observations and records solutions, satellite sets, failures and input traces. |
-| Multi-GNSS and dual-frequency processing | Supports GPS, GLONASS, Galileo, BeiDou and QZSS positioning, fixed IF12 pairs and adaptive IFLC-Auto selection. NavIC navigation decoding is diagnostic; it does not add NavIC positioning. |
-| GPS elevation- and ROTI-dependent weighting | Optional GPS L1/L2 ionosphere-free post-processing using carrier-phase disturbance information and frozen precise products. |
-| Interchange and reproduction | RINEX OBS/NAV export, RINEX post-processing, phone-log conversion, recorded-session replay, accuracy statistics and CSV/SVG outputs. |
-| Desktop access | GNU Make or CMake build, command-line processing and an optional Python/Tk interface. |
+| [RADIX-IonoRes-Spp-main-1.0-FINAL-20261217.zip](https://github.com/HENUgnss/Iono-Res-SPP/releases/download/v1.0/RADIX-IonoRes-Spp-main-1.0-FINAL-20261217.zip) | Source, signed APK, English Word/PDF manual, sample inputs, reference outputs and figures |
+| [ZIP SHA-256 file](https://github.com/HENUgnss/Iono-Res-SPP/releases/download/v1.0/RADIX-IonoRes-Spp-main-1.0-FINAL-20261217.zip.sha256) | Checksum for the complete archive |
+| [IonoRes-Spp-1.0-release-signed.apk](https://github.com/HENUgnss/Iono-Res-SPP/releases/download/v1.0/IonoRes-Spp-1.0-release-signed.apk) | Android installer, identical to the APK inside the ZIP |
 
-Correction-model names do not select constellations. A strategy is usable only when the required signals, decoded parameters and products are available. Device and firmware support therefore affects the real-time comparison. The positioning engine performs pseudorange SPP; the RTK measurements in the smartphone experiment supply the reference coordinates.
+On Linux, verify the ZIP before extraction:
 
-## Results reported in V9
+```sh
+sha256sum -c RADIX-IonoRes-Spp-main-1.0-FINAL-20261217.zip.sha256
+```
 
-The following are results for the supplied experiments, with the manuscript's fixed reference points and sample selections.
+On Windows, calculate the hash with PowerShell and compare it with the `.sha256` file:
 
-| Experiment | Comparison domain | Main result |
-| --- | --- | --- |
-| **Redmi K60 Ultra, 6 November 2026** | Six real-time strategies; 4,153 common epochs with identical final satellite sets | RT-GIM reduced 3D-error P95 from **10.04 m to 5.24 m**, a **47.8%** reduction relative to GPSK. NeQuick-G and RT-GIM reduced 3D RMSE by **49.8%** and **53.1%**. |
-| **TOW2, 16 September 2024** | Nine strategies; 2,832 common valid epochs from 2,880 input epochs | GPSK P95 was **10.83 m**. The seven alternatives achieved **2.38–5.26 m**; archived IRTG gave **2.38 m**, IF12 **2.65 m**, and NeQuick-G **3.45 m**. |
-| **HKKT disturbance, 15–16 March 2001** | Two weighting schemes; 720 same-satellite paired epochs, with 180 epochs in the disturbance interval | Adding ROTI to elevation-dependent weighting reduced disturbance vertical RMSE from **0.778 m to 0.697 m** (**10.46%**); horizontal RMSE improved by **6.39%**. |
+```powershell
+Get-FileHash -LiteralPath 'RADIX-IonoRes-Spp-main-1.0-FINAL-20261217.zip' -Algorithm SHA256
+```
 
-![V9 smartphone positioning results: 3D-error ECDF and component RMSE reductions](Sample_data/figure/Fig3.png)
+The expected ZIP SHA-256 is:
 
-The results illustrate two complementary routes: improving the ionospheric delay correction and using satellite-specific disturbance information in the observation weights. NeQuick-G demonstrates the value of broadcast ionospheric parameters without an external GIM feed. The HKKT weighting result comes from geodetic GPS post-processing and is evaluated separately from the real-time smartphone experiment.
+```text
+df12343fbbfb40f5fee4023119b28b2308e21bee93415aca1211ca3ec066bd30
+```
 
-The phone results use the original recorded real-time coordinates with a common **1.08 m installation-height reduction**. TOW2 uses the current ordinary post-processing policy without the extra 10,000 m² missing-civil-DCB variance. HKKT plots rate-based ROTI in TECU/min; the manual explains the factor of 12 relating it to the unchanged native 5 s delta-TEC window metric. See the [sample guide](Sample_data/README.md) for the full data definitions and [release notes](docs/RELEASE_NOTES.md) for provenance and validation.
-
-## Get started
-
-Run all commands from the extracted `RADIX-IonoRes-Spp-main` directory. Paths may be changed to suit the extraction location.
-
-### 1. Verify the distribution and manuscript data
-
-Python 3.9 or newer is sufficient; these checks do not require a solver or network connection.
+Extract the ZIP and run commands from `RADIX-IonoRes-Spp-main/`. With **Python 3.9+**, verify the unmodified release and its scientific references:
 
 ```sh
 python3 util/verify_release.py --strict
@@ -50,21 +72,71 @@ python3 Sample_data/run_paper_cases.py --case all --check-only
 python3 Sample_data/run_paper_cases.py --case all --verify-v9
 ```
 
-These commands verify the distributed files, all **47 sample inputs**, the reference files and five original V9 figures, then independently recalculate the three cases' statistics. `--verify-archived` remains an alias for `--verify-v9`. On Windows, use `python` if that is your Python command. After creating local build or result files, omit `--strict` to allow additional files.
+On Windows, use `python` if that is your Python command. These checks require no solver or network connection. They check the 47 sample inputs and original figures, then independently recalculate the archived statistics. `--verify-archived` is an alias for `--verify-v9`.
 
-### 2. Install the signed Android application
+The root file inventories and `SHA256SUMS.txt` describe the frozen v1.0 ZIP. Run the strict distribution check in an unmodified extraction of that ZIP. The current `main` branch contains later documentation and licensing updates; use the two `Sample_data` checks above to validate its scientific inputs and reference results.
 
-Use [the signed APK](apk/IonoRes-Spp-1.0-release-signed.apk) on Android 7.0/API 24 or newer with raw GNSS measurement support. With Android Platform-Tools and an authorized device:
+### Install on Android
+
+Use **Android 7.0 / API 24 or newer** on a handset exposing raw GNSS measurements. Install the signed APK through Android's package installer or Android Platform-Tools:
 
 ```sh
 adb install -r apk/IonoRes-Spp-1.0-release-signed.apk
 ```
 
-The application ID is `com.ionores.spp`, versionName `1.0`, versionCode `1`. The English APK uses the original publisher's signing certificate. APK hashes and certificate details are recorded in [SIGNING_INFO.json](apk/SIGNING_INFO.json). The source archive contains no private key or password. Follow [the Android guide](docs/Android.md) for source builds, permissions, recording and post-processing.
+When downloading only the standalone APK, run the installation command from its download directory using its filename. Open the app and grant precise location access. The application ID is `com.ionores.spp`, versionName is `1.0`, and versionCode is `1`.
 
-### 3. Build the standalone Toolbox
+The APK has verified v2/v3 signatures. Its SHA-256 is `6db425ee848e84988608272661626026e4dae3b9cee06f92788c0b8370e5d22c`. The public certificate and identity records are in [apk/SIGNING_INFO.json](apk/SIGNING_INFO.json); private signing material is excluded.
 
-On Linux or WSL, install GNU g++ with C++17 support, GNU Make and zlib development headers:
+[Android build, permissions and processing guide](docs/Android.md)
+
+## Paper experiments
+
+The supplied inputs, reference results and five original figures correspond to **IonoRes-Spp_V9(1)_(1)**. Three reference directories are distributed under `Sample_data/outputs/`.
+
+| Experiment | Reference directory | Comparison and main result |
+| --- | --- | --- |
+| Redmi K60 Ultra, 6 November 2026 | `Redmi_K60Ultra_20261106_V9/` | Six real-time strategies; 4,153 common epochs with identical final satellite sets. RT-GIM reduced 3D-error P95 from **10.04 m to 5.24 m** (**47.8%**) relative to GPSK. |
+| TOW2, 16 September 2024 | `TOW2_2024_260/` | Nine strategies; 2,880 input epochs and 2,832 common valid epochs. 3D-error P95: GPSK **10.83 m**, IRTG **2.38 m**, IF12 **2.65 m**, NeQuick-G **3.45 m**. |
+| HKKT, 15–16 March 2001 | `HKKT_2001_074/` | Elevation and elevation+ROTI weighting; 720 paired plot epochs and 180 disturbance epochs. Vertical RMSE fell from **0.778 m to 0.697 m** (**10.46%**); horizontal RMSE improved by **6.39%**. |
+
+![V9 phone experiment: 3D-error ECDF and component RMSE improvements](Sample_data/figure/Fig3.png)
+
+The phone reference evaluates original recorded real-time coordinates using a common 1.08 m installation-height reduction. TOW2 uses the ordinary post-processing policy without the extra 10,000 m² missing-civil-code-DCB variance, retaining the 0.09 m² base term. The HKKT plot expresses ROTI in TECU/min, equal to 12 times the native 5 s delta-TEC standard-deviation metric; the weighting coefficients are unchanged.
+
+The experiments evaluate two complementary uses of ionospheric information: improving delay corrections and adjusting observation weights. In the phone comparison, NeQuick-G and RT-GIM reduced 3D RMSE by 49.8% and 53.1% relative to GPSK. Broadcast models use the received navigation parameters; RT-GIM additionally uses the received map products. HKKT evaluates the weighting approach separately with geodetic GPS observations.
+
+After building the Toolbox, compute new TOW2 positions with:
+
+```sh
+python3 Sample_data/run_paper_cases.py --case tow2 \
+  --cli build/ionores-spp-toolbox/ionores-spp
+```
+
+The runner processes the IGSG, IRTG and UADG batches, forms the nine-method common-success intersection, and writes new results to `build/paper-reproduction/tow2-TIMESTAMP/`. Use `--output NEW_DIRECTORY` to select another unused directory. The packaged reference outputs are preserved.
+
+`--verify-v9` recalculates archived statistics; the command above launches new positioning calculations. The phone example preserves the original real-time session. The HKKT runner processes two V9 weighting schemes; its paired-window statistics are distinct from full-interval summaries.
+
+[Input manifests, reference definitions and HKKT commands](Sample_data/README.md)
+
+## Build from source
+
+### Clone with Git LFS
+
+Three large phone-recording files are stored in Git LFS. Install Git LFS, then clone and fetch their contents:
+
+```sh
+git lfs install
+git clone https://github.com/HENUgnss/Iono-Res-SPP.git
+cd Iono-Res-SPP
+git lfs pull
+```
+
+Use the named FINAL ZIP from Releases for the complete verified v1.0 distribution. GitHub's automatically generated source archives are separate downloads, and their inclusion of LFS objects depends on repository settings.
+
+### Standalone Toolbox on Linux or WSL
+
+Install GNU g++ with C++17 support, GNU Make and zlib development headers:
 
 ```sh
 make -C toolbox -j4
@@ -72,7 +144,7 @@ build/ionores-spp-toolbox/ionores-spp --version
 build/ionores-spp-toolbox/ionores-spp --help
 ```
 
-The standalone executable does not require the Android SDK or JNI. Alternatively, use CMake 3.22 or newer:
+Alternatively, use CMake 3.22 or newer:
 
 ```sh
 cmake -S toolbox -B build/toolbox-cmake \
@@ -81,51 +153,78 @@ cmake --build build/toolbox-cmake --parallel 4
 ctest --test-dir build/toolbox-cmake --output-on-failure
 ```
 
-### 4. Run a new TOW2 calculation
+For a CMake build, use `build/toolbox-cmake/ionores-spp` in the example commands. The standalone Toolbox does not require the Android SDK or JNI.
 
-```sh
-python3 Sample_data/run_paper_cases.py --case tow2 \
-  --cli build/ionores-spp-toolbox/ionores-spp
+### Android APK
+
+Follow [docs/Android.md](docs/Android.md) for the JDK, SDK, NDK and CMake versions. Build a debug APK with the included Gradle Wrapper:
+
+```powershell
+.\gradlew.bat :app:assembleDebug
 ```
 
-This runs the IGSG, IRTG and UADG product batches and combines the nine-method success intersection. New positions, errors, logs and statistics are written to a new `build/paper-reproduction/tow2-TIMESTAMP/` directory. Use `--output NEW_DIRECTORY` to choose another unused directory. The packaged reference outputs remain separate. For a CMake build, substitute `build/toolbox-cmake/ionores-spp` after `--cli`.
+On Linux or WSL, use `sh ./gradlew :app:assembleDebug`. The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk` and uses a different signing identity from the official release APK.
 
-For the optional graphical launcher, install Python 3.9+ with Tkinter:
+### Optional desktop GUI
+
+With Python 3.9+ and Tkinter:
 
 ```sh
 python3 toolbox/gui.py --cli build/ionores-spp-toolbox/ionores-spp
 ```
 
-On Windows, the Tk interface can call a WSL-built executable:
+On Windows, the GUI can invoke a WSL-built executable:
 
 ```powershell
 python toolbox/gui.py --wsl Ubuntu --cli build/ionores-spp-toolbox/ionores-spp
 ```
 
-Replace `Ubuntu` with your installed WSL distribution name. The [Toolbox guide](toolbox/README.md) covers processing your own RINEX files, model masks, references, precise ROTI configuration and replay workflows.
+Replace `Ubuntu` with the installed WSL distribution name.
 
-## Distribution layout
+## Process other observations
+
+Run the Toolbox from the project root, supply the matching OBS/NAV files, and choose the required model mask and products. For example, a basic OFF-strategy run on Linux or WSL is:
+
+```sh
+mkdir -p build/my-spp
+build/ionores-spp-toolbox/ionores-spp post \
+  --obs path/to/input.obs.rnx --nav path/to/input.nav.rnx \
+  --model-mask 0x1 --output build/my-spp/positions.csv
+```
+
+Add independent reference coordinates or a supported reference file to evaluate errors. For smartphone RINEX, preserve the exact OBS bytes and its associated `.if12meta` companion. For GPS elevation/ROTI weighting, provide the complete precise-product configuration, matching DCB products and meteorology described in the sample guide.
+
+[Model masks, reference formats, precise ROTI and replay workflows](toolbox/README.md)
+
+## Repository structure and documentation
 
 | Path | Contents |
 | --- | --- |
-| `app/src/main/` | Android application, shared C++ positioning engine and runtime profiles. |
-| `toolbox/` | GNU/CMake CLI, required ctest sources and optional desktop launcher. |
-| `apk/` | Signed APK, public signing certificate and identity/hash metadata. |
-| `docs/` | English user manual in Word and PDF formats, Android guide and release notes. |
-| `Sample_data/` | Three experiments' inputs, reference outputs, original manuscript figures and verification/reproduction script. |
-| `util/` | Distribution checksum verifier and advanced recorded-replay helpers. |
-| `FILE_LIST.txt`, `FILE_MANIFEST.csv`, `SHA256SUMS.txt` | File inventory, sizes and SHA-256 checksums. |
+| `app/src/main/java/` | Android user interface, recording and processing integration |
+| `app/src/main/cpp/` | Shared C++17 numerical core, GNSS decoders and JNI adapters |
+| `toolbox/` | GNU/CMake CLI, ctest sources and Python/Tk GUI |
+| `Sample_data/` | Manuscript inputs, three reference cases, five original figures and verification/reproduction runner |
+| `apk/` | Signed APK, public certificate and signing metadata |
+| `docs/` | English Word/PDF manual, Android guide and v1.0 release notes |
+| `util/` | Frozen-release checksum verifier and advanced replay helpers |
+| `LICENSE`, `LICENSING.md`, `THIRD_PARTY_NOTICES.md` | Project software license, scope and third-party terms |
 
-The three reference output directories are `Redmi_K60Ultra_20261106_V9`, `TOW2_2024_260` and `HKKT_2001_074`. All distributed filenames and authored text are English. Figure 2 retains the original RTK-controller screen, including its original Chinese labels, as a documented source-image exception. Measurement records and the five manuscript PNGs retain their original bytes.
+All authored repository documentation and filenames are English. The original RTK-controller screenshot in Figure 2 retains its Chinese labels. The manuscript figures and scientific measurement records retain their original bytes.
 
-## Documentation, attribution and research provenance
+[User manual (PDF)](docs/RADIX-IonoRes-Spp_User_Manual_EN.pdf) · [User manual (Word)](docs/RADIX-IonoRes-Spp_User_Manual_EN.docx) · [Sample-data guide](Sample_data/README.md) · [Release provenance](docs/RELEASE_NOTES.md)
 
-- [English user manual (Word)](docs/RADIX-IonoRes-Spp_User_Manual_EN.docx) and [PDF](docs/RADIX-IonoRes-Spp_User_Manual_EN.pdf).
-- [Sample-data guide](Sample_data/README.md), [Toolbox guide](toolbox/README.md), [Android guide](docs/Android.md) and [release notes](docs/RELEASE_NOTES.md).
-- [Third-party notices and component licence texts](THIRD_PARTY_NOTICES.md).
+## Citation
 
-The accompanying manuscript is *RADIX-IonoRes-Spp: An open-source toolbox for applying modern ionospheric information in multi-GNSS single point positioning*, revision `IonoRes-Spp_V9(1)_(1).docx`. Its SHA-256 identity is recorded in [RELEASE_INFO.json](RELEASE_INFO.json). Cite the accompanying manuscript when reporting research based on this software and follow the component-specific attribution requirements in the third-party notices.
+When reporting research based on this software, identify **RADIX-IonoRes-Spp**, the [repository URL](https://github.com/HENUgnss/Iono-Res-SPP), and the release version or commit hash. The accompanying manuscript is *RADIX-IonoRes-Spp: An open-source toolbox for applying modern ionospheric information in multi-GNSS single point positioning*, revision `IonoRes-Spp_V9(1)_(1).docx`. Bibliographic details can be added when published; the supplied manuscript identity is recorded in [RELEASE_INFO.json](RELEASE_INFO.json).
 
-For reproducible comparisons, retain the release/CLI hashes, complete commands, products and reference coordinates, satellite-set masks and epoch selections. P95 uses linear interpolation at rank `0.95 × (n − 1)` on sorted absolute errors. Report each strategy's availability separately from accuracy over common valid epochs.
+Retain the products, references, commands, epoch selections and satellite masks used in each comparison. Follow the applicable third-party attribution requirements, including the Hatanaka (2008) reference for modified or combined RNXCMP software.
 
-`SHA256SUMS.txt` covers every other distributed file, including the CSV manifest. The checksum beside the release ZIP covers the complete archive. Build caches, device-test sources, historical competing reference outputs, private SDK settings, signing keys and passwords are excluded.
+## License and data terms
+
+Project-authored software is licensed under the [GNU General Public License, version 3 only](LICENSE) (**GPL-3.0-only**). Third-party components retain their original copyright notices and terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The software license does not itself relicense external observations, satellite products, coefficient datasets or manuscript figures. Consult the terms of the respective providers and rights holders. [LICENSING.md](LICENSING.md) defines the scope of the project license and its relationship to the unchanged v1.0 release assets.
+
+## Contact and support
+
+For bug reports, reproducibility questions or feature requests, open an [issue](https://github.com/HENUgnss/Iono-Res-SPP/issues). Include the release or commit, platform, command or processing settings, relevant logs and a minimal example when available. Remove credentials and private connection information before sharing a report.
