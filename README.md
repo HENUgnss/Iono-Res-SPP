@@ -6,14 +6,16 @@
 
 ## Key features
 
-- **Multi-GNSS processing.** Estimate receiver position from GPS, GLONASS, Galileo, BeiDou and QZSS pseudoranges using weighted least squares. Available signals and navigation messages depend on the handset and input data.
+- **Unified multi-GNSS processing core.** Estimate receiver position from GPS, GLONASS, Galileo, BeiDou and QZSS pseudoranges using weighted least squares. Available signals and navigation messages depend on the handset and input data.
 - **Modern ionospheric information.** Apply GPS and BeiDou Klobuchar models, BDGIM, NeQuick-G, NTCM-G, GIM/RT-GIM products including IRTG and UADG, and applicable SBAS ionospheric grids. Dual-frequency options include fixed IF12 pairs and adaptive IFLC-Auto selection.
-- **Shared-observation strategy comparisons.** Run several strategies on incoming observations and record positions, input traces, satellite sets, availability and failures. Evaluate accuracy using an independent reference and an explicitly defined comparison domain.
+- **Raw observation processing and navigation message decoding.** Directly process raw Android GNSS measurements and decode broadcast navigation messages from GPS, GLONASS, Galileo, BeiDou, and QZSS; support separate export of raw Android observations and decoded navigation data as RINEX observation and navigation files.
+- **Real-time data access.** Support online retrieval of real-time global ionospheric maps (GIMs) and reception of broadcast ephemerides in RTCM 3 messages.
+- **Strategy comparisons and batch processing.** Support single-strategy processing and multi-strategy batch processing in both real-time and post-processing modes. Evaluate accuracy using an independent reference and an explicitly defined comparison domain.
 - **Elevation- and ROTI-dependent weighting.** Use optional GPS L1/L2 ionosphere-free post-processing with precise products and satellite-specific disturbance information to adjust code-observation weights.
-- **Recording and offline processing.** Record raw measurements and RINEX OBS/NAV, convert phone logs, replay recorded sessions, and export positioning results and accuracy statistics as CSV and SVG.
+- **Recording and offline processing.** Record raw measurements and RINEX OBS/NAV, convert phone logs, replay recorded sessions, and export positioning results and accuracy statistics.
 - **Android and desktop interfaces.** Use the Android application, the GNU/CMake command-line Toolbox, or the optional Python/Tk desktop GUI.
 
-Correction-model selection and constellation selection are separate settings. A model is usable only when its required parameters, signals and products are available. NavIC navigation decoding is diagnostic; it does not add NavIC positioning.
+Correction-model selection and constellation selection are separate settings. A model is usable only when its required parameters, signals and products are available.
 
 ## Processing workflow
 
@@ -69,10 +71,10 @@ Extract the ZIP and run commands from `RADIX-IonoRes-Spp-main/`. With **Python 3
 ```sh
 python3 util/verify_release.py --strict
 python3 Sample_data/run_paper_cases.py --case all --check-only
-python3 Sample_data/run_paper_cases.py --case all --verify-v9
+python3 Sample_data/run_paper_cases.py --case all --verify-archived
 ```
 
-On Windows, use `python` if that is your Python command. These checks require no solver or network connection. They check the 47 sample inputs and original figures, then independently recalculate the archived statistics. `--verify-archived` is an alias for `--verify-v9`.
+On Windows, use `python` if that is your Python command. These checks require no solver or network connection. 
 
 The root file inventories and `SHA256SUMS.txt` describe the frozen v1.0 ZIP. Run the strict distribution check in an unmodified extraction of that ZIP. The current `main` branch contains later documentation and licensing updates; use the two `Sample_data` checks above to validate its scientific inputs and reference results.
 
@@ -86,36 +88,9 @@ adb install -r apk/IonoRes-Spp-1.0-release-signed.apk
 
 When downloading only the standalone APK, run the installation command from its download directory using its filename. Open the app and grant precise location access. The application ID is `com.ionores.spp`, versionName is `1.0`, and versionCode is `1`.
 
-The APK has verified v2/v3 signatures. Its SHA-256 is `6db425ee848e84988608272661626026e4dae3b9cee06f92788c0b8370e5d22c`. The public certificate and identity records are in [apk/SIGNING_INFO.json](apk/SIGNING_INFO.json); private signing material is excluded.
+The APK has verified v2/v3 signatures. Its SHA-256 is `6db425ee848e84988608272661626026e4dae3b9cee06f92788c0b8370e5d22c`. The public certificate and identity records are in [apk/SIGNING_INFO.json](apk/SIGNING_INFO.json);
 
 [Android build, permissions and processing guide](docs/Android.md)
-
-## Paper experiments
-
-The supplied inputs, reference results and five original figures correspond to **IonoRes-Spp_V9(1)_(1)**. Three reference directories are distributed under `Sample_data/outputs/`.
-
-| Experiment | Reference directory | Comparison and main result |
-| --- | --- | --- |
-| Redmi K60 Ultra, 6 November 2026 | `Redmi_K60Ultra_20261106_V9/` | Six real-time strategies; 4,153 common epochs with identical final satellite sets. RT-GIM reduced 3D-error P95 from **10.04 m to 5.24 m** (**47.8%**) relative to GPSK. |
-| TOW2, 16 September 2024 | `TOW2_2024_260/` | Nine strategies; 2,880 input epochs and 2,832 common valid epochs. 3D-error P95: GPSK **10.83 m**, IRTG **2.38 m**, IF12 **2.65 m**, NeQuick-G **3.45 m**. |
-| HKKT, 15–16 March 2001 | `HKKT_2001_074/` | Elevation and elevation+ROTI weighting; 720 paired plot epochs and 180 disturbance epochs. Vertical RMSE fell from **0.778 m to 0.697 m** (**10.46%**); horizontal RMSE improved by **6.39%**. |
-
-![V9 phone experiment: 3D-error ECDF and component RMSE improvements](Sample_data/figure/Fig3.png)
-
-The phone reference evaluates original recorded real-time coordinates using a common 1.08 m installation-height reduction. TOW2 uses the ordinary post-processing policy without the extra 10,000 m² missing-civil-code-DCB variance, retaining the 0.09 m² base term. The HKKT plot expresses ROTI in TECU/min, equal to 12 times the native 5 s delta-TEC standard-deviation metric; the weighting coefficients are unchanged.
-
-The experiments evaluate two complementary uses of ionospheric information: improving delay corrections and adjusting observation weights. In the phone comparison, NeQuick-G and RT-GIM reduced 3D RMSE by 49.8% and 53.1% relative to GPSK. Broadcast models use the received navigation parameters; RT-GIM additionally uses the received map products. HKKT evaluates the weighting approach separately with geodetic GPS observations.
-
-After building the Toolbox, compute new TOW2 positions with:
-
-```sh
-python3 Sample_data/run_paper_cases.py --case tow2 \
-  --cli build/ionores-spp-toolbox/ionores-spp
-```
-
-The runner processes the IGSG, IRTG and UADG batches, forms the nine-method common-success intersection, and writes new results to `build/paper-reproduction/tow2-TIMESTAMP/`. Use `--output NEW_DIRECTORY` to select another unused directory. The packaged reference outputs are preserved.
-
-`--verify-v9` recalculates archived statistics; the command above launches new positioning calculations. The phone example preserves the original real-time session. The HKKT runner processes two V9 weighting schemes; its paired-window statistics are distinct from full-interval summaries.
 
 [Input manifests, reference definitions and HKKT commands](Sample_data/README.md)
 
@@ -209,15 +184,11 @@ Add independent reference coordinates or a supported reference file to evaluate 
 | `util/` | Frozen-release checksum verifier and advanced replay helpers |
 | `LICENSE`, `LICENSING.md`, `THIRD_PARTY_NOTICES.md` | Project software license, scope and third-party terms |
 
-All authored repository documentation and filenames are English. The original RTK-controller screenshot in Figure 2 retains its Chinese labels. The manuscript figures and scientific measurement records retain their original bytes.
-
 [User manual (PDF)](docs/RADIX-IonoRes-Spp_User_Manual_EN.pdf) · [User manual (Word)](docs/RADIX-IonoRes-Spp_User_Manual_EN.docx) · [Sample-data guide](Sample_data/README.md) · [Release provenance](docs/RELEASE_NOTES.md)
 
 ## Citation
 
-When reporting research based on this software, identify **RADIX-IonoRes-Spp**, the [repository URL](https://github.com/HENUgnss/Iono-Res-SPP), and the release version or commit hash. The accompanying manuscript is *RADIX-IonoRes-Spp: An open-source toolbox for applying modern ionospheric information in multi-GNSS single point positioning*, revision `IonoRes-Spp_V9(1)_(1).docx`. Bibliographic details can be added when published; the supplied manuscript identity is recorded in [RELEASE_INFO.json](RELEASE_INFO.json).
-
-Retain the products, references, commands, epoch selections and satellite masks used in each comparison. Follow the applicable third-party attribution requirements, including the Hatanaka (2008) reference for modified or combined RNXCMP software.
+When reporting research based on this software, identify **RADIX-IonoRes-Spp**, the [repository URL](https://github.com/HENUgnss/Iono-Res-SPP), and the release version or commit hash. The accompanying manuscript is *RADIX-IonoRes-Spp: An open-source toolbox for applying modern ionospheric information in multi-GNSS single point positioning*. Bibliographic details can be added when published; the supplied manuscript identity is recorded in [RELEASE_INFO.json](RELEASE_INFO.json).
 
 ## License and data terms
 
@@ -227,5 +198,6 @@ The software license does not itself relicense external observations, satellite 
 
 ## Contact and support
 
-For bug reports, reproducibility questions or feature requests, open an [issue](https://github.com/HENUgnss/Iono-Res-SPP/issues). Include the release or commit, platform, command or processing settings, relevant logs and a minimal example when available. Remove credentials and private connection information before sharing a report.
-Tencent QQ group · (Chinese-language support) 2868318672@qq.com
+For bug reports, reproducibility questions or feature requests, open an [issue](https://github.com/HENUgnss/Iono-Res-SPP/issues). Include the release or commit, platform, command or processing settings, relevant logs and a minimal example when available.
+
+Tencent QQ group · (Chinese-language support) 878905941
