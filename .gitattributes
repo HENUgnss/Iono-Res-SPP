@@ -1,3 +1,7 @@
 Sample_data/rt_data/test3/redmi_k60_ultra/2/gnss_log/gnss_log_2026_11_06_15_42_08.txt filter=lfs diff=lfs merge=lfs -text
 Sample_data/rt_data/test3/redmi_k60_ultra/2/gnss_log/gnss_log_2026_11_06_15_42_08.txt.obs.rnx filter=lfs diff=lfs merge=lfs -text
 Sample_data/rt_data/test3/redmi_k60_ultra/2/realtime_spp_sessions/session_20261106T074221.178Z_multimodel_10_primary-nequick-g/model_results.csv filter=lfs diff=lfs merge=lfs -text
+
+# Shared native and Toolbox headers are compiled as C++17.
+app/src/main/cpp/*.h linguist-language=C++
+toolbox/*.h linguist-language=C++
