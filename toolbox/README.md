@@ -56,13 +56,13 @@ The released examples are the three manuscript cases: Redmi K60 Ultra, TOW2 and 
 
 ```sh
 python3 Sample_data/run_paper_cases.py --case all --check-only
-python3 Sample_data/run_paper_cases.py --case all --verify-v9
+python3 Sample_data/run_paper_cases.py --case all --verify-archived
 python3 Sample_data/run_paper_cases.py --case tow2 --cli build/ionores-spp-toolbox/ionores-spp
 ```
 
-The input check validates the distributed sample files, products and exact V9 graphics. `--verify-v9` recalculates the three V9 references; `--verify-archived` is retained as an alias. The final command runs IGSG, IRTG and UADG and writes new combined statistics and epoch masks in `build/paper-reproduction/`. See [the V9 sample guide](../Sample_data/README.md).
+The input check validates the distributed sample files, products and exact graphics. `--verify-archived` recalculates the three references; The final command runs IGSG, IRTG and UADG and writes new combined statistics and epoch masks in `build/paper-reproduction/`. See [the sample guide](../Sample_data/README.md).
 
-The release omits the extra 10,000 m² variance for missing civil-code DCB in ordinary post-processing and retains the 0.09 m² base term and other errors. V9 GPSK / IRTG / IF12 TOW2 P95 are 10.832286763 / 2.375993611 / 2.646975384 m on 2,832 common epochs. The packaged epoch-error file covers all nine daily time series. [Release notes](../docs/RELEASE_NOTES.md) describe the policy, smartphone 1.08 m reduction and native/display ROTI units.
+The release omits the extra 10,000 m² variance for missing civil-code DCB in ordinary post-processing and retains the 0.09 m² base term and other errors. GPSK / IRTG / IF12 TOW2 P95 are 10.832286763 / 2.375993611 / 2.646975384 m on 2,832 common epochs. The packaged epoch-error file covers all nine daily time series. [Release notes](../docs/RELEASE_NOTES.md) describe the policy, smartphone 1.08 m reduction and native/display ROTI units.
 
 Use **Load TOW2 paper sample** in the GUI for the bundled observations and products. That button loads the IGSG all-model batch; the case runner additionally processes IRTG and UADG and computes the nine-method intersection. The GUI's all-selected-model summary is a different sample intersection from the paper's nine-method table.
 

@@ -4,27 +4,27 @@
     "Fig1.png": {
       "sha256": "ab74cfeac61df3e7bd3b92b2286100b571c05d17688684876619e756e35e343d",
       "caption": "Fig. 1 Workflow of IonoRes-Spp",
-      "source": "exact image embedded in V9(1)_(1)"
+      "source": "exact image embedded in the accompanying manuscript"
     },
     "Fig2.png": {
       "sha256": "a4bcbb7aecfa9a5308bb504cab2bec0a293d83f85dc0e2d5af37ce4f18ca639b",
       "caption": "Fig. 2 Equipment setup and software interface on 6 November 2026. (a) Redmi K60 Ultra and the geodetic GNSS receiver. (b) Smartphone interface (left) and GNSS survey controller (right).",
-      "source": "exact image embedded in V9(1)_(1)"
+      "source": "exact image embedded in the accompanying manuscript"
     },
     "Fig3.png": {
       "sha256": "fbf9c84cc838b7abb0b3c0b165f3d0438ea88a761835f3a68c7fa24e14bbcfae",
-      "caption": "Fig. 3 Real-time SPP accuracy of the Redmi K60 Ultra under static conditions on 6 November 2026. (a) Empirical cumulative distribution functions (ECDFs) of the 3D positioning errors. (b) Percentage reductions in horizontal (H), vertical (Up) and 3D RMSEs relative to GPSK, with positive values indicating lower RMSEs. All six strategies were evaluated over common epochs (15:51–17:00, UTC+8), with the same satellites used across strategies at each epoch. RT-GIM denotes corrections derived from IRTG products retrieved in real time. ",
-      "source": "exact image embedded in V9(1)_(1)"
+      "caption": "Fig. 3 Real-time SPP accuracy of the Redmi K60 Ultra under static conditions on 6 November 2026. (a) Empirical cumulative distribution functions (ECDFs) of the 3D positioning errors. (b) Percentage reductions in horizontal (H), vertical (Up) and 3D RMSEs relative to GPSK, with positive values indicating lower RMSEs. All six strategies were evaluated over common epochs (15:51\u201317:00, UTC+8), with the same satellites used across strategies at each epoch. RT-GIM denotes corrections derived from IRTG products retrieved in real time. ",
+      "source": "exact image embedded in the accompanying manuscript"
     },
     "Fig4.png": {
       "sha256": "433efe6c078401ab0bf6978c3840fbe3cf4761efed120eb7f077f17423883722",
       "caption": "Fig. 4 SPP accuracy at TOW2 station on 16 September 2024 (DOY 260). (a) Time series of 3D position errors obtained with each strategy. (b) The 95th percentile of the 3D position errors from all nine strategies. ",
-      "source": "exact image embedded in V9(1)_(1)"
+      "source": "exact image embedded in the accompanying manuscript"
     },
     "Fig5.png": {
       "sha256": "99708c6245212fd1f35ab50fa04556ff9f8d7d08b507ea0c786eb661b973e727",
-      "caption": "Fig. 5 ROTI, horizontal and vertical positioning errors at HKKT from 23:25 on 15 March to 00:25 on 16 March 2001 (Hong Kong time, HKT, UTC+8). (a) ROTI time series for individual GPS satellites. (b) Horizontal and (c) vertical positioning errors for the elevation-dependent and elevation- and ROTI-dependent weighting schemes over 720 common valid epochs, with identical satellite sets used by both schemes at each epoch. Shading indicates the ionospheric disturbance interval (00:10–00:25 HKT).",
-      "source": "exact image embedded in V9(1)_(1)"
+      "caption": "Fig. 5 ROTI, horizontal and vertical positioning errors at HKKT from 23:25 on 15 March to 00:25 on 16 March 2001 (Hong Kong time, HKT, UTC+8). (a) ROTI time series for individual GPS satellites. (b) Horizontal and (c) vertical positioning errors for the elevation-dependent and elevation- and ROTI-dependent weighting schemes over 720 common valid epochs, with identical satellite sets used by both schemes at each epoch. Shading indicates the ionospheric disturbance interval (00:10\u201300:25 HKT).",
+      "source": "exact image embedded in the accompanying manuscript"
     }
   }
 }

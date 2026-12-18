@@ -1,5 +1,5 @@
 {
-  "schema": "radix-v9-inputs-v1",
+  "schema": "radix-sample-inputs-v1",
   "files": {
     "TOW2/2024/260/BRDC00IGS_R_20242600000_01D_MN.rnx.gz": {
       "case": "tow2",

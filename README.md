@@ -2,7 +2,7 @@
 
 **RADIX-IonoRes-Spp (IonoRes-Spp)** is an open-source toolbox for applying modern ionospheric information in multi-GNSS single point positioning (SPP). It processes raw Android GNSS measurements in real time and RINEX observations on the desktop. The Android application and standalone C++17 Toolbox share the same pseudorange positioning engine.
 
-[Quick start](#quick-start) · [Paper experiments](#paper-experiments) · [Build from source](#build-from-source) · [User manual](docs/RADIX-IonoRes-Spp_User_Manual_EN.pdf) · [Releases](https://github.com/HENUgnss/Iono-Res-SPP/releases) · [License](LICENSE)
+[Quick start](#quick-start) · [Sample data](Sample_data/README.md) · [Build from source](#build-from-source) · [Illustrated guide](docs/tutorials/README.md) · [User manual](docs/RADIX-IonoRes-Spp_User_Manual_EN.pdf) · [Releases](https://github.com/HENUgnss/Iono-Res-SPP/releases) · [License](LICENSE)
 
 ## Key features
 
@@ -69,14 +69,14 @@ df12343fbbfb40f5fee4023119b28b2308e21bee93415aca1211ca3ec066bd30
 Extract the ZIP and run commands from `RADIX-IonoRes-Spp-main/`. With **Python 3.9+**, verify the unmodified release and its scientific references:
 
 ```sh
-python3 util/verify_release.py --strict
+python3 util/verify_release.py
 python3 Sample_data/run_paper_cases.py --case all --check-only
 python3 Sample_data/run_paper_cases.py --case all --verify-archived
 ```
 
-On Windows, use `python` if that is your Python command. These checks require no solver or network connection. 
+On Windows, use `python` if that is your Python command. These checks require no solver or network connection.
 
-The root file inventories and `SHA256SUMS.txt` describe the frozen v1.0 ZIP. Run the strict distribution check in an unmodified extraction of that ZIP. The current `main` branch contains later documentation and licensing updates; use the two `Sample_data` checks above to validate its scientific inputs and reference results.
+The root inventories and `SHA256SUMS.txt` describe the current source snapshot, excluding Git metadata and generated build files. Validate listed files with `python3 util/verify_release.py`; use `--strict` in a clean source export. The published v1.0 ZIP retains its own unchanged inventories and adjacent archive checksum. Follow the instructions included with the source snapshot you are running.
 
 ### Install on Android
 
@@ -92,7 +92,7 @@ The APK has verified v2/v3 signatures. Its SHA-256 is `6db425ee848e8498860827266
 
 [Android build, permissions and processing guide](docs/Android.md)
 
-[Input manifests, reference definitions and HKKT commands](Sample_data/README.md)
+[Input manifests, reference definitions and HKKT commands](Sample_data/README.md) · [Illustrated build and first-run guide](docs/tutorials/README.md)
 
 ## Build from source
 
@@ -181,7 +181,7 @@ Add independent reference coordinates or a supported reference file to evaluate 
 | `Sample_data/` | Manuscript inputs, three reference cases, five original figures and verification/reproduction runner |
 | `apk/` | Signed APK, public certificate and signing metadata |
 | `docs/` | English Word/PDF manual, Android guide and v1.0 release notes |
-| `util/` | Frozen-release checksum verifier and advanced replay helpers |
+| `util/` | Source-snapshot checksum verifier and advanced replay helpers |
 | `LICENSE`, `LICENSING.md`, `THIRD_PARTY_NOTICES.md` | Project software license, scope and third-party terms |
 
 [User manual (PDF)](docs/RADIX-IonoRes-Spp_User_Manual_EN.pdf) · [User manual (Word)](docs/RADIX-IonoRes-Spp_User_Manual_EN.docx) · [Sample-data guide](Sample_data/README.md) · [Release provenance](docs/RELEASE_NOTES.md)

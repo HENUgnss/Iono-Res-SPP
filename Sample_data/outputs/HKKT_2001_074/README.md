@@ -1,4 +1,4 @@
-# V9 reference
+# HKKT reference: 15–16 March 2001
 
 Two weighting schemes, 720 paired epochs and the 180-epoch disturbance subset. Figure 5 / Table 2.
 

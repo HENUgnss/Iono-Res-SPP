@@ -1,15 +1,15 @@
 {
-  "manuscript": "IonoRes-Spp_V9(1)_(1).docx",
+  "manuscript": "RADIX-IonoRes-Spp: An open-source toolbox for applying modern ionospheric information in multi-GNSS single point positioning",
   "manuscript_sha256": "f51087bb4c7c1df83a8159f3dffa4a5f0cf73650ae6af08c6c5ca872040efdb6",
   "case": "hkkt",
   "files": {
     "common_epochs.csv": "5aee5bd56cf616adf859e652899372a803978140d88e68a7e424904d5577cd37",
     "paired_epoch_errors.csv": "bd308bcded6caa94041171fe0ebf12fc0e2561b27ff25592bbe7ce74a1cce565",
-    "reference.json": "a6f1433d01ec59baa92b1d7e54cd779240ed8629f9b6ab532079c3fa1fcd95f3",
+    "reference.json": "40d45805b525bfb569ec77956b73316d84cac2c524fc7bbefb12530ecf883575",
     "roti_samples.csv": "99847d30e7818a82273f6d111f3db6b307b113386dc7fef5e04a577ecc395030",
     "statistics.csv": "ea83327310e7d224af7301f5a450ecf5216a50dc6758e773ec83f70545a40d9f",
     "Table2_RMSE.csv": "0f7bd0cb01937b0974bd19407b7584396657ff79eb3d17a1ed59bc9202f3ba7a"
   },
-  "source": "Archived two-scheme paired HKKT solutions and native ROTI diagnostics, selected to the fixed V9 figure and disturbance windows",
+  "source": "Archived two-scheme paired HKKT solutions and native ROTI diagnostics, selected to the fixed figure and disturbance windows",
   "new_live_experiment": false
 }

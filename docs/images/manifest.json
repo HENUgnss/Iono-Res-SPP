@@ -1,0 +1,68 @@
+{
+  "language": "en",
+  "images": {
+    "07-first-run-results.png": {
+      "kind": "plot of actual recorded tutorial output",
+      "source_sha256": "655d2d575e8a9d78cb9c08e60bfda0daa8aa470cc6d788808cd181914cba7390",
+      "sha256": "877f792e02389710f0c40dc19ebe8057d578436fcad35e1400dd065ffd0a5f5f"
+    },
+    "08-android-realtime.png": {
+      "kind": "actual recorded Android screenshot; no UI content altered",
+      "source_sha256": "ffd2ee1e30edaa2212e4ee0cabe2ef186700d4a65577115ffae9a59dcb808394",
+      "sha256": "3a31c02ba966948d95da144372db25b8f8e39c1b6126f30e692826c4b1e6d9ba"
+    },
+    "09-android-log.png": {
+      "kind": "actual recorded Android screenshots placed side by side; no UI content altered",
+      "source_sha256": [
+        "4b1ddb1e5db4a96d1dfc97f567c2222a6306e8c4dd784a219655d2eafbceb2c8",
+        "2ab2e971e786f20a280f06d58025706545e4a1f4055c342a3caacbde8e5a8702"
+      ],
+      "sha256": "22461ae29d77f7d6e16defc39486170fd7d6787480b8b643cff0079ce61ce199"
+    },
+    "01-operating-routes.png": {
+      "kind": "instruction diagram based on distributed source and documented commands",
+      "sha256": "2d9574125a420d2b4f041cab6874a3632749a4ca8885e5e33c2205fedd51ce19"
+    },
+    "02-make-build.png": {
+      "kind": "instruction diagram based on distributed source and documented commands",
+      "sha256": "977db39db813c82f95e50c9c9ed5601d5ba32d569f63d852f72012f641c84b40"
+    },
+    "03-cmake-build.png": {
+      "kind": "instruction diagram based on distributed source and documented commands",
+      "sha256": "a63540a32e40adfd3eefe10752b2921655f3f8dcff8f9a17d976148e76623fdf"
+    },
+    "04-android-build.png": {
+      "kind": "instruction diagram based on distributed source and documented commands",
+      "sha256": "290c8d6c4cccc49ae238fc4e0f71962b855d58c730e985d4bd7a5b339c196154"
+    },
+    "05-check-samples.png": {
+      "kind": "instruction diagram based on distributed source and documented commands",
+      "sha256": "9e969e31048f8655100d7889ee7ba4a6b3632c6154896dd9b892232fdca7c4ed"
+    },
+    "06-first-tow2-run.png": {
+      "kind": "instruction diagram based on distributed source and documented commands",
+      "sha256": "fbd1dc52e7a638c0b30669217640641e95ee658f9ea9f321a23f0c68df384195"
+    },
+    "10-android-postprocess.png": {
+      "kind": "instruction diagram based on distributed source and documented commands",
+      "sha256": "a46df761cebb5e84f18b356a40aae00580a5850b17c676c5f23f7376b03e9dff"
+    },
+    "11-tow2-comparison.png": {
+      "kind": "instruction diagram based on distributed source and documented commands",
+      "sha256": "b8ef65e24580a8ea90cbbd3530ed1c6a17ee689b786056d4de6cc4f7d2a9f46a"
+    },
+    "12-desktop-gui-workflow.png": {
+      "kind": "instruction diagram based on distributed source and documented commands",
+      "sha256": "741b977411346fb76a9ff97f5ef3faf8fa56f274a8beb169f3b8e91c4058045f"
+    },
+    "13-phone-reference.png": {
+      "kind": "instruction diagram based on distributed source and documented commands",
+      "sha256": "0ac260155ecad6bf9a04495c34f8f2d0be568a66736ba88cce5d261b258b71e1"
+    },
+    "14-hkkt-workflow.png": {
+      "kind": "instruction diagram based on distributed source and documented commands",
+      "sha256": "69b3b7dc4ecfd7a75b40c09645143618ffbac9f8c7b8c21d44485b3afb86f78b"
+    }
+  },
+  "note": "Instruction diagrams are not terminal or application screenshots. Recorded phone screens illustrate interface operation; their session values do not represent the reference experiment."
+}

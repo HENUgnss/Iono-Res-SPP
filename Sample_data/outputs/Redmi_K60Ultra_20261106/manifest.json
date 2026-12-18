@@ -1,0 +1,14 @@
+{
+  "manuscript": "RADIX-IonoRes-Spp: An open-source toolbox for applying modern ionospheric information in multi-GNSS single point positioning",
+  "manuscript_sha256": "f51087bb4c7c1df83a8159f3dffa4a5f0cf73650ae6af08c6c5ca872040efdb6",
+  "case": "phone",
+  "files": {
+    "Fig3_common_epoch_errors.csv.gz": "e909af5054b5211826f214786162f331d6191fc0afdc9da4e733f58880306190",
+    "Fig3_common_epoch_mask.csv": "7f9a0a14f2e5f1be18396527c5e976655b093339be90ea364e88020783d91456",
+    "Fig3_model_availability.csv": "7e707e42e7e4bf3e1644b4bc89cd0773a0bdb3d2ab3ccae4a0f0e88ce59ccfda",
+    "Fig3_statistics.csv": "04714143db744ec4dfb0b6b4992d6e38ce708abc1737fdb5bdb3164262b3ed7d",
+    "reference.json": "12cb9be0e4bcfe0a4b7f2a7ff25eb4af0b3462496409bde72b3bc3932d20135a"
+  },
+  "source": "Original recorded real-time smartphone coordinates with a common fixed 1.08 m ENU installation-height reduction",
+  "new_live_experiment": false
+}

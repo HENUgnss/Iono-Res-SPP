@@ -26,7 +26,7 @@
     "E_plus_ROTI"
   ],
   "native_window_metric": "population STD of 5-second delta STEC, TECU; >=24 valid pairs in trailing 300s",
-  "v9_display_roti": "native metric multiplied by 60/5 = 12, TECU/min; display normalization does not change weighting coefficients",
+  "display_roti": "native metric multiplied by 60/5 = 12, TECU/min; display normalization does not change weighting coefficients",
   "g06_retained": true,
   "same_final_satellite_masks": true
 }

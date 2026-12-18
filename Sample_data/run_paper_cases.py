@@ -1,4 +1,4 @@
-"""Check and reproduce the three V9(1)_(1) release cases. Python 3.9+."""
+"""Check and reproduce the three bundled reference cases. Python 3.9+."""
 from pathlib import Path
 import argparse,csv,gzip,hashlib,json,math,os,subprocess
 from datetime import datetime,timezone
@@ -7,7 +7,7 @@ if os.name=='nt' and not str(ROOT).startswith('\\\\?\\'):
     ROOT=Path('\\\\?\\UNC\\'+str(ROOT)[2:] if str(ROOT).startswith('\\\\') else '\\\\?\\'+str(ROOT))
 SAMPLE=ROOT/'Sample_data'
 METHODS=['OFF','GPSK','BDGIM','NeQuick-G','NTCM-G','IRTG','UADG','SBAS-M122','IF12']
-DIRECTORIES={'phone':'Redmi_K60Ultra_20261106_V9','tow2':'TOW2_2024_260','hkkt':'HKKT_2001_074'}
+DIRECTORIES={'phone':'Redmi_K60Ultra_20261106','tow2':'TOW2_2024_260','hkkt':'HKKT_2001_074'}
 def digest(path):
     h=hashlib.sha256()
     with path.open('rb') as f:
@@ -41,17 +41,17 @@ def validate(case):
             if not (ROOT/config[i]).is_file():raise FileNotFoundError(config[i])
     figures=json.loads((SAMPLE/'figure/manifest.json').read_text(encoding='utf8'))
     for name,item in figures['figures'].items():
-        if digest(SAMPLE/'figure'/name)!=item['sha256']:raise ValueError('V9 figure mismatch: '+name)
+        if digest(SAMPLE/'figure'/name)!=item['sha256']:raise ValueError('Reference figure mismatch: '+name)
         caption=(SAMPLE/'figure'/(Path(name).stem+'_caption.txt')).read_text(encoding='utf8').rstrip()
-        if caption!=item['caption'].rstrip():raise ValueError('V9 caption mismatch: '+name)
-    return {'input_files':len(chosen),'reference_files':len(manifest['files']),'v9_figures':5}
+        if caption!=item['caption'].rstrip():raise ValueError('Reference caption mismatch: '+name)
+    return {'input_files':len(chosen),'reference_files':len(manifest['files']),'reference_figures':5}
 def verify_phone(folder):
     reference=json.loads((folder/'reference.json').read_text())
     ref=reference['reference_ecef_m'];lat=math.radians(reference['reference_latitude_deg']);lon=math.radians(reference['reference_longitude_deg'])
     R=[[-math.sin(lon),math.cos(lon),0],[-math.sin(lat)*math.cos(lon),-math.sin(lat)*math.sin(lon),math.cos(lat)],[math.cos(lat)*math.cos(lon),math.cos(lat)*math.sin(lon),math.sin(lat)]]
     selected=[r for r in read_csv(folder/'Fig3_common_epoch_mask.csv') if r['common_success_six_methods']=='True']
     ids={r['epoch_id'] for r in selected}
-    if len(selected)!=4153 or len(ids)!=4153 or any(r['identical_final_satellite_sets']!='True' for r in selected):raise ValueError('Invalid V9 phone selection')
+    if len(selected)!=4153 or len(ids)!=4153 or any(r['identical_final_satellite_sets']!='True' for r in selected):raise ValueError('Invalid phone selection')
     stats={r['model']:r for r in read_csv(folder/'Fig3_statistics.csv')}
     values={m:[] for m in stats};seen={m:set() for m in stats};satellites={};raw_expected={}
     for r in read_csv(folder/'Fig3_common_epoch_errors.csv.gz'):
@@ -134,7 +134,7 @@ def verify_hkkt(folder):
         if not 24<=int(r['window_sample_count'])<=60:raise ValueError('Invalid ROTI window count')
         if int(r['satellite'])==30:g30.append(value)
         valid_count+=1
-    if not g30 or max(g30)<=4:raise ValueError('V9 G30 disturbance missing')
+    if not g30 or max(g30)<=4:raise ValueError('G30 disturbance missing')
     return {'case':'hkkt','figure_epochs':720,'disturbance_epochs':180,'table2':actual,'valid_roti_rows':valid_count,'G30_max_roti_tecu_min':max(g30)}
 def archived_statistics(case):
     folder=SAMPLE/'outputs'/DIRECTORIES[case]
@@ -208,13 +208,14 @@ def main():
     parser.add_argument('--case',choices=['phone','tow2','hkkt','all'],default='all')
     group=parser.add_mutually_exclusive_group()
     group.add_argument('--check-only',action='store_true')
-    group.add_argument('--verify-v9','--verify-archived',dest='verify_v9',action='store_true',help='Recompute the bundled V9 statistics; --verify-archived is a compatibility alias.')
+    group.add_argument('--verify-archived',dest='verify_archived',action='store_true',help='Independently recalculate the bundled reference statistics without running the solver.')
+    group.add_argument('--verify-v9',dest='verify_archived',action='store_true',help=argparse.SUPPRESS)
     parser.add_argument('--cli',type=Path);parser.add_argument('--output',type=Path)
     args=parser.parse_args();cases=['phone','tow2','hkkt'] if args.case=='all' else [args.case]
     print(json.dumps({'validated_files':{case:validate(case) for case in cases}},indent=2))
-    if args.verify_v9:print(json.dumps([archived_statistics(case) for case in cases],indent=2));return
+    if args.verify_archived:print(json.dumps([archived_statistics(case) for case in cases],indent=2));return
     if args.check_only:return
-    if args.case in ('phone','all'):parser.error('Use --verify-v9 for recorded phone data; choose tow2 or hkkt for a new solver run.')
+    if args.case in ('phone','all'):parser.error('Use --verify-archived for recorded phone data; choose tow2 or hkkt for a new solver run.')
     if not args.cli:parser.error('--cli is required for a new solver run')
     cli=args.cli.resolve()
     if not cli.is_file():raise FileNotFoundError(cli)
